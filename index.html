@@ -579,52 +579,102 @@
     </div>
   </div>
 
-  <!-- Owner Consignment Modal -->
+  <!-- Owner Consignment Modal (Detailed) -->
   <div id="consignModal" class="hidden fixed inset-0 z-50 bg-espresso-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto custom-scroll shadow-2xl border border-sand-200">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto custom-scroll shadow-2xl border border-sand-200">
       <div class="sticky top-0 z-10 px-5 py-4 bg-espresso-900 text-white flex items-center justify-between">
         <div>
           <h3 class="font-bold text-base flex items-center gap-2"><i data-lucide="key-round" class="w-4 h-4 text-bronze-400"></i><span data-i18n="consignModalTitle">ฝากขาย / ฝากเช่าทรัพย์กับเรา</span></h3>
-          <p class="text-xs text-sand-200/80 mt-0.5" data-i18n="consignModalSub">กรอกแค่ข้อมูลหลัก + แนบรูปได้เลย ใช้เวลาไม่ถึง 1 นาที</p>
+          <p class="text-xs text-sand-200/80 mt-0.5" data-i18n="consignModalSub">กรอกข้อมูลสเปกและแนบรูป ทีมงานช่วยทำการตลาดตรงกลุ่มนักลงทุนไทย-จีน</p>
         </div>
         <button type="button" id="closeConsignModal" class="p-1.5 rounded-lg text-sand-200 hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form id="consignForm" class="p-5 space-y-4 text-sm">
-        <div>
-          <label class="block font-bold text-espresso-900 text-xs mb-2" data-i18n="conDealLabel">1. ต้องการฝากทำรายการแบบไหน?</label>
-          <div class="grid grid-cols-3 gap-2">
-            <button type="button" class="con-deal-pill py-2 rounded-xl border text-xs font-semibold bg-espresso-900 text-white border-espresso-900" data-deal="rent" data-i18n="conDealRent">ปล่อยเช่า</button>
-            <button type="button" class="con-deal-pill py-2 rounded-xl border text-xs font-semibold bg-sand-50 text-espresso-800 border-sand-300" data-deal="sale" data-i18n="conDealSale">ขาย</button>
-            <button type="button" class="con-deal-pill py-2 rounded-xl border text-xs font-semibold bg-sand-50 text-espresso-800 border-sand-300" data-deal="both" data-i18n="conDealBoth">เช่าและขาย</button>
+        <!-- 1. ประเภทดีล & ประเภททรัพย์ -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-bold text-espresso-900 text-xs mb-2" data-i18n="conDealLabel">1. ต้องการฝากทำรายการแบบไหน?</label>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" class="con-deal-pill py-2 rounded-xl border text-xs font-semibold bg-espresso-900 text-white border-espresso-900" data-deal="rent" data-i18n="conDealRent">ปล่อยเช่า</button>
+              <button type="button" class="con-deal-pill py-2 rounded-xl border text-xs font-semibold bg-sand-50 text-espresso-800 border-sand-300" data-deal="sale" data-i18n="conDealSale">ขาย</button>
+              <button type="button" class="con-deal-pill py-2 rounded-xl border text-xs font-semibold bg-sand-50 text-espresso-800 border-sand-300" data-deal="both" data-i18n="conDealBoth">เช่าและขาย</button>
+            </div>
+          </div>
+          <div>
+            <label class="block font-bold text-espresso-900 text-xs mb-2" data-i18n="conTypeLabel">2. ประเภททรัพย์ของคุณ</label>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" class="con-type-pill py-2 rounded-xl border text-xs font-semibold bg-bronze-600 text-white border-bronze-600" data-ctype="warehouse" data-i18n="typeWarehouse">โกดัง</button>
+              <button type="button" class="con-type-pill py-2 rounded-xl border text-xs font-semibold bg-sand-50 text-espresso-800 border-sand-300" data-ctype="factory" data-i18n="typeFactory">โรงงาน</button>
+              <button type="button" class="con-type-pill py-2 rounded-xl border text-xs font-semibold bg-sand-50 text-espresso-800 border-sand-300" data-ctype="land" data-i18n="typeLand">ที่ดิน</button>
+            </div>
           </div>
         </div>
-        <div>
-          <label class="block font-bold text-espresso-900 text-xs mb-2" data-i18n="conTypeLabel">2. ประเภททรัพย์ของคุณ</label>
-          <div class="grid grid-cols-3 gap-2">
-            <button type="button" class="con-type-pill py-2 rounded-xl border text-xs font-semibold bg-bronze-600 text-white border-bronze-600" data-ctype="warehouse" data-i18n="typeWarehouse">โกดัง</button>
-            <button type="button" class="con-type-pill py-2 rounded-xl border text-xs font-semibold bg-sand-50 text-espresso-800 border-sand-300" data-ctype="factory" data-i18n="typeFactory">โรงงานและโกดัง</button>
-            <button type="button" class="con-type-pill py-2 rounded-xl border text-xs font-semibold bg-sand-50 text-espresso-800 border-sand-300" data-ctype="land" data-i18n="typeLand">ที่ดินอุตสาหกรรม</button>
+
+        <!-- 2. ทำเล & พื้นที่ & ราคา -->
+        <div class="p-4 rounded-2xl bg-sand-50 border border-sand-200 space-y-3">
+          <div class="font-bold text-espresso-900 text-xs">3. ทำเล ขนาดพื้นที่ และราคา</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="block font-semibold text-espresso-800 text-xs mb-1">ทำเล / อำเภอ / จังหวัด *</label><input type="text" id="conLocation" required placeholder="เช่น บ่อวิน ศรีราชา ชลบุรี" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white" /></div>
+            <div><label class="block font-semibold text-espresso-800 text-xs mb-1">ราคาที่ต้องการ (บาท) *</label><input type="text" id="conPrice" required placeholder="เช่น เช่า 250,000/ด. หรือ ขาย 45 ลบ." class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white" /></div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div><label class="block font-semibold text-espresso-800 text-xs mb-1">พื้นที่อาคาร (ตร.ม.) *</label><input type="text" id="conArea" required placeholder="เช่น 2,500" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white" /></div>
+            <div><label class="block font-semibold text-espresso-800 text-xs mb-1">ขนาดที่ดิน (ไร่/ตร.ว.)</label><input type="text" id="conLandSize" placeholder="เช่น 3 ไร่" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white" /></div>
+            <div><label class="block font-semibold text-espresso-800 text-xs mb-1">รับน้ำหนัก (ตัน/ตร.ม.)</label><input type="number" step="0.5" min="0" id="conFloorLoad" placeholder="เช่น 3" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white" /></div>
+            <div><label class="block font-semibold text-espresso-800 text-xs mb-1">ความสูงเคลียร์ (ม.)</label><input type="text" id="conHeight" placeholder="เช่น 10 ม." class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white" /></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-espresso-800 text-xs mb-1">สีผังเมือง</label>
+              <select id="conZoning" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white">
+                <option value="purple">พื้นที่สีม่วง (อุตสาหกรรม)</option>
+                <option value="purple_dot">พื้นที่สีม่วงลาย (คลังสินค้า)</option>
+                <option value="freezone">เขตฟรีโซน (Free Zone)</option>
+                <option value="industrial_estate">นิคมอุตสาหกรรม</option>
+                <option value="orange">พื้นที่สีส้ม / เหลือง / อื่นๆ</option>
+                <option value="unknown">ไม่ทราบสีผังเมือง</option>
+              </select>
+            </div>
+            <div><label class="block font-semibold text-espresso-800 text-xs mb-1">ลิงก์ Google Maps (ถ้ามี)</label><input type="url" id="conMapUrl" placeholder="https://maps.app.goo.gl/..." class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white" /></div>
           </div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div><label class="block font-semibold text-espresso-800 text-xs mb-1" data-i18n="conLocLabel">ทำเล / จังหวัด *</label><input type="text" id="conLocation" required class="w-full px-3 py-2 rounded-xl border border-sand-300" /></div>
-          <div><label class="block font-semibold text-espresso-800 text-xs mb-1" data-i18n="conAreaLabel">ขนาดพื้นที่ *</label><input type="text" id="conArea" required class="w-full px-3 py-2 rounded-xl border border-sand-300" /></div>
+
+        <!-- 3. จุดเด่นและสิ่งอำนวยความสะดวก -->
+        <div class="p-4 rounded-2xl bg-sand-50 border border-sand-200 space-y-2.5">
+          <div class="font-bold text-espresso-900 text-xs">4. จุดเด่นและสิ่งอำนวยความสะดวก (เลือกได้หลายข้อ)</div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+            <label class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-sand-200 cursor-pointer"><input type="checkbox" class="con-feat-cb" value="ไฟ 3 เฟส" /><span>⚡ ไฟ 3 เฟส</span></label>
+            <label class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-sand-200 cursor-pointer"><input type="checkbox" class="con-feat-cb" value="ขอใบ รง.4 ได้" /><span>📄 ขอใบ รง.4 ได้</span></label>
+            <label class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-sand-200 cursor-pointer"><input type="checkbox" class="con-feat-cb" value="มีออฟฟิศ" /><span>🏢 มีออฟฟิศ</span></label>
+            <label class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-sand-200 cursor-pointer"><input type="checkbox" class="con-feat-cb" value="มีเครน" /><span>🏗️ มีเครน</span></label>
+            <label class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-sand-200 cursor-pointer"><input type="checkbox" class="con-feat-cb" value="มี Loading Dock" /><span>🚛 Loading Dock</span></label>
+            <label class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-sand-200 cursor-pointer"><input type="checkbox" class="con-feat-cb" value="ตู้ 40 ฟุตเข้าได้" /><span>📦 ตู้ 40 ฟุตเข้าได้</span></label>
+          </div>
+          <textarea id="conHighlight" rows="2" placeholder="รายละเอียดเพิ่มเติม เช่น เงื่อนไขมัดจำ, ขนาดหม้อแปลง, พร้อมเข้าอยู่เมื่อไหร่..." class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white text-xs"></textarea>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div><label class="block font-semibold text-espresso-800 text-xs mb-1" data-i18n="conPriceLabel">ราคาที่ต้องการ *</label><input type="text" id="conPrice" required class="w-full px-3 py-2 rounded-xl border border-sand-300" /></div>
-          <div><label class="block font-semibold text-espresso-800 text-xs mb-1" data-i18n="conZoningLabel">สีผังเมือง / จุดเด่น</label><input type="text" id="conHighlight" class="w-full px-3 py-2 rounded-xl border border-sand-300" /></div>
-        </div>
+
+        <!-- 4. แนบรูปภาพ -->
         <div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200 space-y-2.5">
           <label class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-dashed border-bronze-500 bg-white hover:bg-bronze-50 cursor-pointer text-xs font-semibold text-bronze-700">
-            <i data-lucide="camera" class="w-4 h-4"></i><span data-i18n="conPhotoBtn">แนบรูปทรัพย์ (เลือกหลายรูปได้)</span>
+            <i data-lucide="camera" class="w-4 h-4"></i><span data-i18n="conPhotoBtn">แนบรูปทรัพย์จากมือถือ / คอม (เลือกได้สูงสุด 6 รูป)</span>
             <input type="file" id="conPhotoInput" accept="image/*" multiple class="hidden" />
           </label>
           <div id="conPhotoPreviews" class="flex gap-2 overflow-x-auto"></div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div><label class="block font-semibold text-espresso-800 text-xs mb-1" data-i18n="conOwnerName">ชื่อเจ้าของทรัพย์ *</label><input type="text" id="conOwnerName" required class="w-full px-3 py-2 rounded-xl border border-sand-300" /></div>
-          <div><label class="block font-semibold text-espresso-800 text-xs mb-1" data-i18n="contactChannel">เบอร์โทร / LINE / WeChat *</label><input type="text" id="conOwnerContact" required class="w-full px-3 py-2 rounded-xl border border-sand-300" /></div>
+
+        <!-- 5. ข้อมูลผู้ฝาก -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block font-semibold text-espresso-800 text-xs mb-1">สถานะผู้ฝาก</label>
+            <select id="conOwnerRole" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white">
+              <option value="เจ้าของตรง">เจ้าของทรัพย์โดยตรง</option>
+              <option value="Co-Agent">ตัวแทน / นายหน้า (Co-Agent)</option>
+            </select>
+          </div>
+          <div><label class="block font-semibold text-espresso-800 text-xs mb-1" data-i18n="conOwnerName">ชื่อผู้ติดต่อ *</label><input type="text" id="conOwnerName" required placeholder="ชื่อของคุณ" class="w-full px-3 py-2 rounded-xl border border-sand-300" /></div>
+          <div><label class="block font-semibold text-espresso-800 text-xs mb-1" data-i18n="contactChannel">เบอร์โทร / LINE / WeChat *</label><input type="text" id="conOwnerContact" required placeholder="08x-xxx-xxxx" class="w-full px-3 py-2 rounded-xl border border-sand-300" /></div>
         </div>
+
         <button type="submit" class="w-full py-3 rounded-xl bg-bronze-600 hover:bg-bronze-700 text-white font-bold shadow-sm flex items-center justify-center gap-2"><i data-lucide="send" class="w-4 h-4"></i><span data-i18n="conSubmitBtn">ส่งข้อมูลฝากทรัพย์ให้ทีมงาน</span></button>
       </form>
     </div>
@@ -1805,40 +1855,33 @@
         $('conPhotoPreviews').innerHTML = state.consignPhotos.map(src => `<img src="${src}" class="w-16 h-14 rounded-lg object-cover border shrink-0" />`).join('');
       });
 
-      $('consignForm').addEventListener('submit', async (e) => {
+        $('consignForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         const dealMap = { rent: 'ปล่อยเช่า', sale: 'ขาย', both: 'เช่าและขาย' }, typeMap = { warehouse: 'โกดัง', factory: 'โรงงานและโกดัง', land: 'ที่ดินอุตสาหกรรม' };
+        const features = Array.from(document.querySelectorAll('.con-feat-cb:checked')).map(c => c.value);
         const item = {
-          date: new Date().toLocaleDateString('th-TH'), deal: state.consignDeal, dealLabel: dealMap[state.consignDeal],
-          type: state.consignType, typeLabel: typeMap[state.consignType], location: $('conLocation').value.trim(),
-          area: $('conArea').value.trim(), price: $('conPrice').value.trim(), highlight: $('conHighlight').value.trim(),
-          ownerName: $('conOwnerName').value.trim(), ownerContact: $('conOwnerContact').value.trim(), photos: [...state.consignPhotos]
+          date: new Date().toLocaleDateString('th-TH'),
+          deal: state.consignDeal, dealLabel: dealMap[state.consignDeal],
+          type: state.consignType, typeLabel: typeMap[state.consignType],
+          location: $('conLocation').value.trim(),
+          area: $('conArea').value.trim(),
+          landSize: $('conLandSize').value.trim(),
+          floorLoad: $('conFloorLoad').value.trim(),
+          height: $('conHeight').value.trim(),
+          zoning: $('conZoning').value,
+          mapUrl: $('conMapUrl').value.trim(),
+          price: $('conPrice').value.trim(),
+          features,
+          highlight: [features.join(', '), $('conHighlight').value.trim()].filter(Boolean).join(' • '),
+          ownerRole: $('conOwnerRole').value,
+          ownerName: `${$('conOwnerName').value.trim()} (${$('conOwnerRole').value})`,
+          ownerContact: $('conOwnerContact').value.trim(),
+          photos: [...state.consignPhotos]
         };
         state.consignments.unshift(item); saveLocal(); await cloud.insertLead('consignment', item);
         sendEmailNotification('[FACTORY HUB] ฝากทรัพย์ใหม่', item);
         $('consignForm').reset(); $('consignModal').classList.add('hidden'); showToast(t('consignSavedToast'));
       });
-
-      $('propertyRequestForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const item = {
-          date: new Date().toLocaleDateString('th-TH'), purpose: $('reqPurpose').value, type: $('reqType').value,
-          zone: $('reqZone').value.trim(), area: $('reqArea').value.trim(), budget: $('reqBudget').value.trim(),
-          name: $('reqName').value.trim(), contact: $('reqContact').value.trim(), note: $('reqNote').value.trim()
-        };
-        state.requests.unshift(item); saveLocal(); await cloud.insertLead('request', item);
-        sendEmailNotification('[FACTORY HUB] ฝากหาทรัพย์ใหม่', item);
-        $('propertyRequestForm').reset(); $('requestModal').classList.add('hidden'); showToast(t('savedReqToast'));
-      });
-
-      $('contactForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const item = { date: new Date().toLocaleDateString('th-TH'), name: $('cName').value.trim(), contact: $('cPhone').value.trim(), message: $('cMsg').value.trim() };
-        state.inquiries.unshift(item); saveLocal(); await cloud.insertLead('inquiry', item);
-        sendEmailNotification('[FACTORY HUB] ข้อความติดต่อ', item);
-        $('contactForm').reset(); $('contactModal').classList.add('hidden'); showToast(t('inquiryToast'));
-      });
-
       // Admin Stealth Login (#owner-admin or ?admin=1)
       let loginAttempts = 0, lockUntilTs = 0;
       const openLogin = () => {
