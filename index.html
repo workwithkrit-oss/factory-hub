@@ -112,7 +112,7 @@
           <form id="heroSearchForm" class="mt-5 flex items-center gap-2 bg-white rounded-2xl p-1.5 shadow-xl max-w-xl border border-sand-200">
             <div class="flex-1 flex items-center pl-2.5 min-w-0">
               <i data-lucide="search" class="w-4 h-4 text-bronze-600 shrink-0"></i>
-              <input type="text" id="heroSearchInput" class="w-full px-2.5 py-2 text-sm text-espresso-900 placeholder-espresso-700/50 bg-transparent focus:outline-none" placeholder="พิมพ์ทำเล จังหวัด หรือรหัสประกาศ..." />
+              <input type="text" id="heroSearchInput" class="w-full px-2.5 py-2 text-sm text-espresso-900 placeholder-espresso-700/50 bg-transparent focus:outline-none" data-i18n-ph="heroPlaceholder" placeholder="พิมพ์ทำเล จังหวัด หรือรหัสประกาศ..." />
               <button type="button" id="heroClearBtn" class="hidden p-1 text-espresso-700/50 hover:text-espresso-900"><i data-lucide="x" class="w-4 h-4"></i></button>
             </div>
             <button type="button" id="openFilterDrawerHero" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sand-100 hover:bg-sand-200 text-espresso-900 text-xs sm:text-sm font-semibold transition-colors">
@@ -198,7 +198,7 @@
       <div class="max-w-[1360px] mx-auto px-4 sm:px-6 py-12">
         <div class="bg-espresso-800/80 rounded-3xl p-6 sm:p-10 border border-bronze-500/25 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
           <div class="max-w-xl">
-            <div class="text-xs font-semibold tracking-widest uppercase text-bronze-400 mb-2">Personal Industrial Advisory</div>
+            <div class="text-xs font-semibold tracking-widest uppercase text-bronze-400 mb-2" data-i18n="advisoryTag">Personal Industrial Advisory</div>
             <h2 id="footerConsultTitleEl" class="text-2xl sm:text-3xl font-bold text-white" data-i18n="consultTitle">ยังไม่เจอทรัพย์ที่ใช่? ฝากสเปกให้เราช่วยหา</h2>
             <p id="footerConsultDescEl" class="mt-2 text-sm text-sand-200/85 leading-relaxed" data-i18n="consultDesc">ทีมงานคัดสรรโกดัง โรงงานพื้นที่สีม่วง และที่ดินอุตสาหกรรมในกรุงเทพฯ และ EEC ตามงบประมาณและใบอนุญาตที่ต้องการ รองรับภาษาไทย อังกฤษ และจีน</p>
             <div id="footerContactChips" class="mt-5 flex flex-wrap gap-2.5"></div>
@@ -228,7 +228,7 @@
 
     <button type="button" id="floatingContactBtn" class="fixed bottom-5 right-5 z-30 flex items-center gap-2 px-5 py-3 rounded-full bg-espresso-900 hover:bg-bronze-600 text-white text-sm font-semibold shadow-2xl border border-bronze-400/35 transition-colors">
       <i data-lucide="message-square" class="w-4 h-4 text-bronze-400"></i>
-      <span>Contact Sales</span>
+      <span data-i18n="floatingContact">ติดต่อทีมขาย</span>
     </button>
   </div>
 
@@ -247,7 +247,7 @@
               <span>OWNER ADMIN DASHBOARD</span>
               <span id="supabaseStatusBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/10 text-sand-200">Local Mode</span>
             </div>
-            <div class="text-[11px] text-bronze-400">จัดการทรัพย์ รูปภาพ ลายน้ำ แคปชัน และข้อมูลแบรนด์</div>
+            <div class="text-[11px] text-bronze-400">จัดการทรัพย์ รูปภาพ ลายน้ำ แคปชัน แปลภาษาอัตโนมัติ และข้อมูลแบรนด์</div>
           </div>
         </div>
         <div class="flex items-center gap-2">
@@ -319,7 +319,7 @@
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sand-200 pb-4">
             <div>
               <h3 class="font-bold text-lg text-espresso-900">ตกแต่งเว็บไซต์ทั้งหมด (Website Customizer)</h3>
-              <p class="text-xs text-espresso-700/80 mt-0.5">ปรับเปลี่ยนโลโก้ ชื่อเว็บ โทนสี รูปแบนเนอร์ และข้อความได้ทั้งหมดแบบเรียลไทม์</p>
+              <p class="text-xs text-espresso-700/80 mt-0.5">ปรับเปลี่ยนโลโก้ ชื่อเว็บ โทนสี รูปแบนเนอร์ และข้อความได้ทั้งหมดแบบเรียลไทม์ (ช่องข้อความที่เว้นว่างจะแปลอัตโนมัติ 3 ภาษา)</p>
             </div>
             <button type="button" id="resetCustomizeBtn" class="px-3.5 py-2 rounded-xl border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold">รีเซ็ตดีไซน์กลับค่าเริ่มต้น</button>
           </div>
@@ -486,14 +486,14 @@
         </div>
         <div>
           <div class="font-semibold text-espresso-900 mb-1.5" data-i18n="fAreaLabel">พื้นที่ใช้สอย (ตร.ม.)</div>
-          <div class="flex items-center gap-2"><input type="number" id="fAreaMin" min="0" placeholder="ต่ำสุด" class="w-full px-3 py-2 rounded-xl border border-sand-300" /><span>—</span><input type="number" id="fAreaMax" min="0" placeholder="สูงสุด" class="w-full px-3 py-2 rounded-xl border border-sand-300" /></div>
+          <div class="flex items-center gap-2"><input type="number" id="fAreaMin" min="0" data-i18n-ph="phMin" placeholder="ต่ำสุด" class="w-full px-3 py-2 rounded-xl border border-sand-300" /><span>—</span><input type="number" id="fAreaMax" min="0" data-i18n-ph="phMax" placeholder="สูงสุด" class="w-full px-3 py-2 rounded-xl border border-sand-300" /></div>
         </div>
         <div class="grid grid-cols-1 gap-3">
-          <div><div class="font-semibold text-espresso-900 mb-1.5" data-i18n="fRentLabel">งบค่าเช่า (บาท/เดือน)</div><div class="flex items-center gap-2"><input type="number" id="fRentMin" min="0" step="10000" placeholder="ต่ำสุด" class="w-full px-3 py-2 rounded-xl border border-sand-300" /><span>—</span><input type="number" id="fRentMax" min="0" step="10000" placeholder="สูงสุด" class="w-full px-3 py-2 rounded-xl border border-sand-300" /></div></div>
-          <div><div class="font-semibold text-espresso-900 mb-1.5" data-i18n="fSaleLabel">งบราคาขาย (บาท)</div><div class="flex items-center gap-2"><input type="number" id="fSaleMin" min="0" step="1000000" placeholder="ต่ำสุด" class="w-full px-3 py-2 rounded-xl border border-sand-300" /><span>—</span><input type="number" id="fSaleMax" min="0" step="1000000" placeholder="สูงสุด" class="w-full px-3 py-2 rounded-xl border border-sand-300" /></div></div>
+          <div><div class="font-semibold text-espresso-900 mb-1.5" data-i18n="fRentLabel">งบค่าเช่า (บาท/เดือน)</div><div class="flex items-center gap-2"><input type="number" id="fRentMin" min="0" step="10000" data-i18n-ph="phMin" placeholder="ต่ำสุด" class="w-full px-3 py-2 rounded-xl border border-sand-300" /><span>—</span><input type="number" id="fRentMax" min="0" step="10000" data-i18n-ph="phMax" placeholder="สูงสุด" class="w-full px-3 py-2 rounded-xl border border-sand-300" /></div></div>
+          <div><div class="font-semibold text-espresso-900 mb-1.5" data-i18n="fSaleLabel">งบราคาขาย (บาท)</div><div class="flex items-center gap-2"><input type="number" id="fSaleMin" min="0" step="1000000" data-i18n-ph="phMin" placeholder="ต่ำสุด" class="w-full px-3 py-2 rounded-xl border border-sand-300" /><span>—</span><input type="number" id="fSaleMax" min="0" step="1000000" data-i18n-ph="phMax" placeholder="สูงสุด" class="w-full px-3 py-2 rounded-xl border border-sand-300" /></div></div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-sand-200">
-          <div><label for="fFloorLoad" class="block font-semibold text-espresso-900 mb-1.5" data-i18n="fFloorLoadLabel">รับน้ำหนักพื้น (ตัน)</label><input type="number" id="fFloorLoad" min="0" step="0.5" placeholder="ขั้นต่ำ เช่น 3" class="w-full px-3 py-2 rounded-xl border border-sand-300" /></div>
+          <div><label for="fFloorLoad" class="block font-semibold text-espresso-900 mb-1.5" data-i18n="fFloorLoadLabel">รับน้ำหนักพื้น (ตัน)</label><input type="number" id="fFloorLoad" min="0" step="0.5" data-i18n-ph="phFloorLoad" placeholder="ขั้นต่ำ เช่น 3" class="w-full px-3 py-2 rounded-xl border border-sand-300" /></div>
           <div><label for="fTruck" class="block font-semibold text-espresso-900 mb-1.5" data-i18n="fTruckLabel">ขนาดรถที่รองรับ</label><select id="fTruck" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white"></select></div>
         </div>
         <label class="flex items-center gap-2.5 p-3 rounded-xl bg-sand-50 border border-sand-200 cursor-pointer"><input type="checkbox" id="fThreePhase" class="w-4 h-4 rounded" /><span class="font-medium text-espresso-900" data-i18n="threePhaseText">ไฟ 3 เฟส พร้อมหม้อแปลงส่วนตัว</span></label>
@@ -550,11 +550,12 @@
         </div>
         <div><h4 class="font-bold text-espresso-900 text-sm mb-3" data-i18n="specHeading">ข้อมูลจำเพาะทรัพย์สิน</h4><div id="dmSpecsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm"></div></div>
         <div class="p-4 sm:p-5 rounded-2xl bg-bronze-50/70 border border-bronze-400/40"><div class="flex items-center gap-2 mb-3"><i data-lucide="calculator" class="w-4 h-4 text-bronze-700"></i><h4 class="font-bold text-espresso-900 text-sm" data-i18n="calcHeading">คำนวณค่าใช้จ่ายเบื้องต้น</h4></div><div id="dmCalculatorBody" class="space-y-3 text-sm"></div></div>
-        <div><h4 class="font-bold text-espresso-900 text-sm mb-2" data-i18n="descHeading">รายละเอียดเพิ่มเติม</h4><p id="dmDescription" class="text-sm text-espresso-700 leading-relaxed"></p></div>
+        <div><h4 class="font-bold text-espresso-900 text-sm mb-2" data-i18n="descHeading">รายละเอียดเพิ่มเติม</h4><p id="dmDescription" class="text-sm text-espresso-700 leading-relaxed whitespace-pre-line"></p></div>
         <div class="pt-4 border-t border-sand-200 flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2">
             <button type="button" id="dmShortlistBtn" class="px-3.5 py-2.5 rounded-xl border border-sand-300 hover:border-bronze-500 text-sm font-semibold text-espresso-900 inline-flex items-center gap-1.5"><i data-lucide="heart" class="w-4 h-4 text-bronze-600"></i><span id="dmShortlistText" data-i18n="addShortlistBtn">เก็บในรายการสนใจ</span></button>
             <button type="button" id="dmFactSheetBtn" class="px-4 py-2.5 rounded-xl bg-sand-100 hover:bg-sand-200 text-espresso-900 text-sm font-semibold inline-flex items-center gap-1.5"><i data-lucide="file-text" class="w-4 h-4 text-bronze-700"></i><span data-i18n="factSheetBtn">พิมพ์ / บันทึก Fact Sheet</span></button>
+            <button type="button" id="dmShareLinkBtn" class="px-3.5 py-2.5 rounded-xl bg-sand-100 hover:bg-sand-200 text-espresso-900 text-sm font-semibold inline-flex items-center gap-1.5"><i data-lucide="share-2" class="w-4 h-4 text-bronze-700"></i><span data-i18n="shareLinkBtn">แชร์ลิงก์</span></button>
           </div>
           <button type="button" id="dmInquireBtn" class="px-6 py-2.5 rounded-xl bg-bronze-600 hover:bg-bronze-700 text-white text-sm font-semibold shadow-sm inline-flex items-center gap-2"><i data-lucide="phone-call" class="w-4 h-4"></i><span data-i18n="inquireThisBtn">สอบถาม / นัดชมทรัพย์นี้</span></button>
         </div>
@@ -579,7 +580,7 @@
     </div>
   </div>
 
-  <!-- Owner Consignment Modal (Detailed) -->
+  <!-- Owner Consignment Modal (Detailed + Province/District Select + Full i18n) -->
   <div id="consignModal" class="hidden fixed inset-0 z-50 bg-espresso-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
     <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto custom-scroll shadow-2xl border border-sand-200">
       <div class="sticky top-0 z-10 px-5 py-4 bg-espresso-900 text-white flex items-center justify-between">
@@ -590,7 +591,7 @@
         <button type="button" id="closeConsignModal" class="p-1.5 rounded-lg text-sand-200 hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form id="consignForm" class="p-5 space-y-4 text-sm">
-        <!-- 1. ประเภทดีล & ประเภททรัพย์ -->
+        <!-- 1 & 2. Deal & Property Type -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block font-bold text-espresso-900 text-xs mb-2" data-i18n="conDealLabel">1. ต้องการฝากทำรายการแบบไหน?</label>
@@ -604,56 +605,66 @@
             <label class="block font-bold text-espresso-900 text-xs mb-2" data-i18n="conTypeLabel">2. ประเภททรัพย์ของคุณ</label>
             <div class="grid grid-cols-3 gap-1.5">
               <button type="button" class="con-type-pill py-2 rounded-xl border text-xs font-semibold bg-bronze-600 text-white border-bronze-600" data-ctype="warehouse" data-i18n="typeWarehouse">โกดัง</button>
-              <button type="button" class="con-type-pill py-2 rounded-xl border text-xs font-semibold bg-sand-50 text-espresso-800 border-sand-300" data-ctype="factory" data-i18n="typeFactory">โรงงาน</button>
-              <button type="button" class="con-type-pill py-2 rounded-xl border text-xs font-semibold bg-sand-50 text-espresso-800 border-sand-300" data-ctype="land" data-i18n="typeLand">ที่ดิน</button>
+              <button type="button" class="con-type-pill py-2 rounded-xl border text-xs font-semibold bg-sand-50 text-espresso-800 border-sand-300" data-ctype="factory" data-i18n="typeFactoryShort">โรงงาน</button>
+              <button type="button" class="con-type-pill py-2 rounded-xl border text-xs font-semibold bg-sand-50 text-espresso-800 border-sand-300" data-ctype="land" data-i18n="typeLandShort">ที่ดิน</button>
             </div>
           </div>
         </div>
 
-        <!-- 2. ทำเล & พื้นที่ & ราคา -->
+        <!-- 3. Location, Size & Price -->
         <div class="p-4 rounded-2xl bg-sand-50 border border-sand-200 space-y-3">
-          <div class="font-bold text-espresso-900 text-xs">3. ทำเล ขนาดพื้นที่ และราคา</div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div><label class="block font-semibold text-espresso-800 text-xs mb-1">ทำเล / อำเภอ / จังหวัด *</label><input type="text" id="conLocation" required placeholder="เช่น บ่อวิน ศรีราชา ชลบุรี" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white" /></div>
-            <div><label class="block font-semibold text-espresso-800 text-xs mb-1">ราคาที่ต้องการ (บาท) *</label><input type="text" id="conPrice" required placeholder="เช่น เช่า 250,000/ด. หรือ ขาย 45 ลบ." class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white" /></div>
-          </div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <div><label class="block font-semibold text-espresso-800 text-xs mb-1">พื้นที่อาคาร (ตร.ม.) *</label><input type="text" id="conArea" required placeholder="เช่น 2,500" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white" /></div>
-            <div><label class="block font-semibold text-espresso-800 text-xs mb-1">ขนาดที่ดิน (ไร่/ตร.ว.)</label><input type="text" id="conLandSize" placeholder="เช่น 3 ไร่" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white" /></div>
-            <div><label class="block font-semibold text-espresso-800 text-xs mb-1">รับน้ำหนัก (ตัน/ตร.ม.)</label><input type="number" step="0.5" min="0" id="conFloorLoad" placeholder="เช่น 3" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white" /></div>
-            <div><label class="block font-semibold text-espresso-800 text-xs mb-1">ความสูงเคลียร์ (ม.)</label><input type="text" id="conHeight" placeholder="เช่น 10 ม." class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white" /></div>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="font-bold text-espresso-900 text-xs" data-i18n="conSec3Title">3. ทำเล ขนาดพื้นที่ และราคา</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <div>
-              <label class="block font-semibold text-espresso-800 text-xs mb-1">สีผังเมือง</label>
-              <select id="conZoning" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white">
-                <option value="purple">พื้นที่สีม่วง (อุตสาหกรรม)</option>
-                <option value="purple_dot">พื้นที่สีม่วงลาย (คลังสินค้า)</option>
-                <option value="freezone">เขตฟรีโซน (Free Zone)</option>
-                <option value="industrial_estate">นิคมอุตสาหกรรม</option>
-                <option value="orange">พื้นที่สีส้ม / เหลือง / อื่นๆ</option>
-                <option value="unknown">ไม่ทราบสีผังเมือง</option>
-              </select>
+              <label class="block font-semibold text-espresso-800 text-xs mb-1"><span data-i18n="selectProvince">จังหวัด</span> *</label>
+              <select id="conProvince" required class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white"></select>
             </div>
-            <div><label class="block font-semibold text-espresso-800 text-xs mb-1">ลิงก์ Google Maps (ถ้ามี)</label><input type="url" id="conMapUrl" placeholder="https://maps.app.goo.gl/..." class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white" /></div>
+            <div>
+              <label class="block font-semibold text-espresso-800 text-xs mb-1"><span data-i18n="selectDistrict">อำเภอ / เขต</span> *</label>
+              <select id="conDistrict" required class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white"></select>
+            </div>
+            <div>
+              <label class="block font-semibold text-espresso-800 text-xs mb-1" data-i18n="conSubdistLabel">ตำบล / นิคมฯ / ถนน</label>
+              <input type="text" id="conSubdistrict" data-i18n-ph="phConSubdist" placeholder="เช่น บ่อวิน / อมตะซิตี้" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="block font-semibold text-espresso-800 text-xs mb-1" data-i18n="conPriceLabel">ราคาที่ต้องการ (บาท) *</label><input type="text" id="conPrice" required data-i18n-ph="phConPrice" placeholder="เช่น เช่า 250,000/ด. หรือ ขาย 45 ลบ." class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white" /></div>
+            <div>
+              <label class="block font-semibold text-espresso-800 text-xs mb-1" data-i18n="fZoningLabel">ประเภทผังเมือง</label>
+              <select id="conZoning" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white"></select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div><label class="block font-semibold text-espresso-800 text-xs mb-1" data-i18n="conAreaLabel">พื้นที่อาคาร (ตร.ม.) *</label><input type="text" id="conArea" required placeholder="2,500" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white" /></div>
+            <div><label class="block font-semibold text-espresso-800 text-xs mb-1" data-i18n="conLandLabel">ขนาดที่ดิน (ไร่/ตร.ว.)</label><input type="text" id="conLandSize" data-i18n-ph="phConLand" placeholder="เช่น 3 ไร่" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white" /></div>
+            <div><label class="block font-semibold text-espresso-800 text-xs mb-1" data-i18n="fFloorLoadLabel">รับน้ำหนักพื้น (ตัน)</label><input type="number" step="0.5" min="0" id="conFloorLoad" placeholder="3" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white" /></div>
+            <div><label class="block font-semibold text-espresso-800 text-xs mb-1" data-i18n="specHeight">ความสูงเคลียร์</label><input type="text" id="conHeight" placeholder="10 m" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white" /></div>
+          </div>
+
+          <div>
+            <label class="block font-semibold text-espresso-800 text-xs mb-1" data-i18n="conMapLabel">ลิงก์ Google Maps (ถ้ามี)</label>
+            <input type="url" id="conMapUrl" placeholder="https://maps.app.goo.gl/..." class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white" />
           </div>
         </div>
 
-        <!-- 3. จุดเด่นและสิ่งอำนวยความสะดวก -->
+        <!-- 4. Features -->
         <div class="p-4 rounded-2xl bg-sand-50 border border-sand-200 space-y-2.5">
-          <div class="font-bold text-espresso-900 text-xs">4. จุดเด่นและสิ่งอำนวยความสะดวก (เลือกได้หลายข้อ)</div>
+          <div class="font-bold text-espresso-900 text-xs" data-i18n="conSec4Title">4. จุดเด่นและสิ่งอำนวยความสะดวก (เลือกได้หลายข้อ)</div>
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
-            <label class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-sand-200 cursor-pointer"><input type="checkbox" class="con-feat-cb" value="ไฟ 3 เฟส" /><span>⚡ ไฟ 3 เฟส</span></label>
-            <label class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-sand-200 cursor-pointer"><input type="checkbox" class="con-feat-cb" value="ขอใบ รง.4 ได้" /><span>📄 ขอใบ รง.4 ได้</span></label>
-            <label class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-sand-200 cursor-pointer"><input type="checkbox" class="con-feat-cb" value="มีออฟฟิศ" /><span>🏢 มีออฟฟิศ</span></label>
-            <label class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-sand-200 cursor-pointer"><input type="checkbox" class="con-feat-cb" value="มีเครน" /><span>🏗️ มีเครน</span></label>
-            <label class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-sand-200 cursor-pointer"><input type="checkbox" class="con-feat-cb" value="มี Loading Dock" /><span>🚛 Loading Dock</span></label>
-            <label class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-sand-200 cursor-pointer"><input type="checkbox" class="con-feat-cb" value="ตู้ 40 ฟุตเข้าได้" /><span>📦 ตู้ 40 ฟุตเข้าได้</span></label>
+            <label class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-sand-200 cursor-pointer"><input type="checkbox" class="con-feat-cb" value="ไฟ 3 เฟส" /><span data-i18n="feat3Phase">⚡ ไฟ 3 เฟส</span></label>
+            <label class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-sand-200 cursor-pointer"><input type="checkbox" class="con-feat-cb" value="ขอใบ รง.4 ได้" /><span data-i18n="featRorNgor4">📄 ขอใบ รง.4 ได้</span></label>
+            <label class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-sand-200 cursor-pointer"><input type="checkbox" class="con-feat-cb" value="มีออฟฟิศ" /><span data-i18n="featOffice">🏢 มีออฟฟิศ</span></label>
+            <label class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-sand-200 cursor-pointer"><input type="checkbox" class="con-feat-cb" value="มีเครน" /><span data-i18n="featCrane">🏗️ มีเครน</span></label>
+            <label class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-sand-200 cursor-pointer"><input type="checkbox" class="con-feat-cb" value="มี Loading Dock" /><span data-i18n="featDock">🚛 Loading Dock</span></label>
+            <label class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-sand-200 cursor-pointer"><input type="checkbox" class="con-feat-cb" value="ตู้ 40 ฟุตเข้าได้" /><span data-i18n="feat40ft">📦 ตู้ 40 ฟุตเข้าได้</span></label>
           </div>
-          <textarea id="conHighlight" rows="2" placeholder="รายละเอียดเพิ่มเติม เช่น เงื่อนไขมัดจำ, ขนาดหม้อแปลง, พร้อมเข้าอยู่เมื่อไหร่..." class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white text-xs"></textarea>
+          <textarea id="conHighlight" rows="2" data-i18n-ph="phConNote" placeholder="รายละเอียดเพิ่มเติม เช่น เงื่อนไขมัดจำ, ขนาดหม้อแปลง, พร้อมเข้าอยู่เมื่อไหร่..." class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white text-xs"></textarea>
         </div>
 
-        <!-- 4. แนบรูปภาพ -->
+        <!-- 5. Photos -->
         <div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200 space-y-2.5">
           <label class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-dashed border-bronze-500 bg-white hover:bg-bronze-50 cursor-pointer text-xs font-semibold text-bronze-700">
             <i data-lucide="camera" class="w-4 h-4"></i><span data-i18n="conPhotoBtn">แนบรูปทรัพย์จากมือถือ / คอม (เลือกได้สูงสุด 6 รูป)</span>
@@ -662,17 +673,17 @@
           <div id="conPhotoPreviews" class="flex gap-2 overflow-x-auto"></div>
         </div>
 
-        <!-- 5. ข้อมูลผู้ฝาก -->
+        <!-- 6. Owner Contact -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label class="block font-semibold text-espresso-800 text-xs mb-1">สถานะผู้ฝาก</label>
+            <label class="block font-semibold text-espresso-800 text-xs mb-1" data-i18n="conRoleLabel">สถานะผู้ฝาก</label>
             <select id="conOwnerRole" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white">
-              <option value="เจ้าของตรง">เจ้าของทรัพย์โดยตรง</option>
-              <option value="Co-Agent">ตัวแทน / นายหน้า (Co-Agent)</option>
+              <option value="เจ้าของตรง" data-i18n="roleDirect">เจ้าของทรัพย์โดยตรง</option>
+              <option value="Co-Agent" data-i18n="roleCoAgent">ตัวแทน / นายหน้า (Co-Agent)</option>
             </select>
           </div>
-          <div><label class="block font-semibold text-espresso-800 text-xs mb-1" data-i18n="conOwnerName">ชื่อผู้ติดต่อ *</label><input type="text" id="conOwnerName" required placeholder="ชื่อของคุณ" class="w-full px-3 py-2 rounded-xl border border-sand-300" /></div>
-          <div><label class="block font-semibold text-espresso-800 text-xs mb-1" data-i18n="contactChannel">เบอร์โทร / LINE / WeChat *</label><input type="text" id="conOwnerContact" required placeholder="08x-xxx-xxxx" class="w-full px-3 py-2 rounded-xl border border-sand-300" /></div>
+          <div><label class="block font-semibold text-espresso-800 text-xs mb-1" data-i18n="conOwnerName">ชื่อผู้ติดต่อ *</label><input type="text" id="conOwnerName" required class="w-full px-3 py-2 rounded-xl border border-sand-300" /></div>
+          <div><label class="block font-semibold text-espresso-800 text-xs mb-1" data-i18n="contactChannel">เบอร์โทร / LINE / WeChat *</label><input type="text" id="conOwnerContact" required class="w-full px-3 py-2 rounded-xl border border-sand-300" /></div>
         </div>
 
         <button type="submit" class="w-full py-3 rounded-xl bg-bronze-600 hover:bg-bronze-700 text-white font-bold shadow-sm flex items-center justify-center gap-2"><i data-lucide="send" class="w-4 h-4"></i><span data-i18n="conSubmitBtn">ส่งข้อมูลฝากทรัพย์ให้ทีมงาน</span></button>
@@ -689,8 +700,22 @@
       </div>
       <form id="propertyRequestForm" class="p-5 space-y-3.5 text-sm">
         <div class="grid grid-cols-2 gap-3">
-          <div><label class="block font-semibold text-espresso-800 mb-1" data-i18n="fStatusLabel">ต้องการ</label><select id="reqPurpose" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white"><option value="เช่า">เช่า (Rent)</option><option value="ซื้อ">ซื้อ (Buy)</option><option value="เช่าหรือซื้อ">เช่าหรือซื้อ</option></select></div>
-          <div><label class="block font-semibold text-espresso-800 mb-1" data-i18n="fTypeLabel">ประเภท</label><select id="reqType" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white"><option value="โกดัง">โกดัง</option><option value="โรงงานและโกดัง">โรงงานและโกดัง</option><option value="ที่ดินอุตสาหกรรม">ที่ดินอุตสาหกรรม</option></select></div>
+          <div>
+            <label class="block font-semibold text-espresso-800 mb-1" data-i18n="fStatusLabel">ต้องการ</label>
+            <select id="reqPurpose" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white">
+              <option value="เช่า" data-i18n="statusRent">เช่า</option>
+              <option value="ซื้อ" data-i18n="statusBuy">ซื้อ</option>
+              <option value="เช่าหรือซื้อ" data-i18n="statusRentOrBuy">เช่าหรือซื้อ</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-espresso-800 mb-1" data-i18n="fTypeLabel">ประเภท</label>
+            <select id="reqType" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white">
+              <option value="โกดัง" data-i18n="typeWarehouse">โกดัง</option>
+              <option value="โรงงานและโกดัง" data-i18n="typeFactory">โรงงานและโกดัง</option>
+              <option value="ที่ดินอุตสาหกรรม" data-i18n="typeLand">ที่ดินอุตสาหกรรม</option>
+            </select>
+          </div>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div><label class="block font-semibold text-espresso-800 mb-1" data-i18n="reqZoneLabel">ทำเล / จังหวัด</label><input type="text" id="reqZone" required class="w-full px-3 py-2 rounded-xl border border-sand-300" /></div>
@@ -711,7 +736,7 @@
   <div id="contactModal" class="hidden fixed inset-0 z-50 bg-espresso-950/70 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full max-h-[92vh] overflow-y-auto custom-scroll shadow-2xl border border-sand-200">
       <div class="px-5 py-4 bg-espresso-900 text-white flex items-center justify-between">
-        <div><h3 class="font-bold text-base">Contact Sales — <span id="cmBrandName" class="text-bronze-400">FACTORY HUB</span></h3><p id="cmAdvisorSubtitle" class="text-xs text-sand-200/80 mt-0.5">Krit • Industrial Real Estate Specialist</p></div>
+        <div><h3 class="font-bold text-base"><span data-i18n="floatingContact">ติดต่อทีมขาย</span> — <span id="cmBrandName" class="text-bronze-400">FACTORY HUB</span></h3><p id="cmAdvisorSubtitle" class="text-xs text-sand-200/80 mt-0.5">Krit • Industrial Real Estate Specialist</p></div>
         <button type="button" id="closeContactModal" class="p-1.5 rounded-lg text-sand-200 hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div class="p-5 space-y-4 text-sm">
@@ -744,7 +769,7 @@
     </div>
   </div>
 
-  <!-- Admin Editor Modal -->
+  <!-- Admin Editor Modal (with Auto-Translate TH -> EN/ZH) -->
   <div id="adminEditorModal" class="hidden fixed inset-0 z-50 bg-espresso-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
     <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[93vh] overflow-y-auto custom-scroll shadow-2xl border border-sand-200">
       <div class="sticky top-0 z-10 bg-espresso-900 text-white px-5 py-4 flex items-center justify-between">
@@ -760,17 +785,23 @@
         </div>
 
         <div class="p-4 rounded-2xl bg-sand-50 border border-sand-200 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-espresso-900 text-xs uppercase">หัวข้อและรายละเอียด (3 ภาษา)</span>
-            <div class="flex gap-1 bg-white p-1 rounded-lg border border-sand-200">
-              <button type="button" class="ed-lang-tab px-2.5 py-1 rounded text-xs font-bold bg-espresso-900 text-white" data-edlang="th">🇹🇭 TH</button>
-              <button type="button" class="ed-lang-tab px-2.5 py-1 rounded text-xs font-bold text-espresso-700" data-edlang="en">🇬🇧 EN</button>
-              <button type="button" class="ed-lang-tab px-2.5 py-1 rounded text-xs font-bold text-espresso-700" data-edlang="zh">🇨🇳 ZH</button>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold text-espresso-900 text-xs uppercase">หัวข้อและรายละเอียด (3 ภาษา — แปลอัตโนมัติได้)</span>
+            <div class="flex items-center gap-2">
+              <button type="button" id="edAutoTranslateBtn" class="px-3 py-1.5 rounded-lg bg-bronze-600 hover:bg-bronze-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-sm transition-colors">
+                <i data-lucide="languages" class="w-3.5 h-3.5"></i>
+                <span>แปลอัตโนมัติ (TH → EN/ZH)</span>
+              </button>
+              <div class="flex gap-1 bg-white p-1 rounded-lg border border-sand-200">
+                <button type="button" class="ed-lang-tab px-2.5 py-1 rounded text-xs font-bold bg-espresso-900 text-white" data-edlang="th">🇹🇭 TH</button>
+                <button type="button" class="ed-lang-tab px-2.5 py-1 rounded text-xs font-bold text-espresso-700" data-edlang="en">🇬🇧 EN</button>
+                <button type="button" class="ed-lang-tab px-2.5 py-1 rounded text-xs font-bold text-espresso-700" data-edlang="zh">🇨🇳 ZH</button>
+              </div>
             </div>
           </div>
-          <div id="edLangPanelTh" class="ed-lang-panel space-y-2.5"><input type="text" id="edTitleTh" required placeholder="หัวข้อประกาศ (ภาษาไทย) *" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white" /><textarea id="edDescTh" rows="2" placeholder="รายละเอียดเพิ่มเติม (ภาษาไทย)" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white"></textarea></div>
-          <div id="edLangPanelEn" class="ed-lang-panel hidden space-y-2.5"><input type="text" id="edTitleEn" placeholder="Listing Title (EN)" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white" /><textarea id="edDescEn" rows="2" placeholder="Description (EN)" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white"></textarea></div>
-          <div id="edLangPanelZh" class="ed-lang-panel hidden space-y-2.5"><input type="text" id="edTitleZh" placeholder="房源标题 (ZH)" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white" /><textarea id="edDescZh" rows="2" placeholder="房源详情 (ZH)" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white"></textarea></div>
+          <div id="edLangPanelTh" class="ed-lang-panel space-y-2.5"><input type="text" id="edTitleTh" required placeholder="หัวข้อประกาศ (ภาษาไทย) *" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white" /><textarea id="edDescTh" rows="2" placeholder="รายละเอียดเพิ่มเติม (ภาษาไทย — หากเว้น EN/ZH ระบบจะแปลให้อัตโนมัติตอนบันทึก)" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white"></textarea></div>
+          <div id="edLangPanelEn" class="ed-lang-panel hidden space-y-2.5"><input type="text" id="edTitleEn" placeholder="Listing Title (EN — auto-translated if empty)" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white" /><textarea id="edDescEn" rows="2" placeholder="Description (EN — auto-translated if empty)" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white"></textarea></div>
+          <div id="edLangPanelZh" class="ed-lang-panel hidden space-y-2.5"><input type="text" id="edTitleZh" placeholder="房源标题 (ZH — 留空将自动翻译)" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white" /><textarea id="edDescZh" rows="2" placeholder="房源详情 (ZH — 留空将自动翻译)" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white"></textarea></div>
         </div>
 
         <div class="p-4 rounded-2xl bg-bronze-50/70 border border-bronze-400/40 space-y-3">
@@ -787,7 +818,7 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div><label class="block font-semibold text-espresso-800 mb-1">จังหวัด</label><select id="edProvince" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white"></select></div>
-          <div><label class="block font-semibold text-espresso-800 mb-1">อำเภอ / เขต *</label><input type="text" id="edDistrict" required class="w-full px-3 py-2 rounded-xl border border-sand-300" /></div>
+          <div><label class="block font-semibold text-espresso-800 mb-1">อำเภอ / เขต *</label><input type="text" id="edDistrict" required list="edDistrictList" class="w-full px-3 py-2 rounded-xl border border-sand-300" /><datalist id="edDistrictList"></datalist></div>
           <div><label class="block font-semibold text-espresso-800 mb-1">ตำบล / แขวง *</label><input type="text" id="edSubdistrict" required class="w-full px-3 py-2 rounded-xl border border-sand-300" /></div>
         </div>
 
@@ -831,7 +862,7 @@
 
         <div class="pt-3 border-t border-sand-200 flex justify-end gap-2">
           <button type="button" id="cancelEditorBtn" class="px-5 py-2.5 rounded-xl border border-sand-300 text-espresso-700 font-semibold hover:bg-sand-100">ยกเลิก</button>
-          <button type="submit" class="px-6 py-2.5 rounded-xl bg-bronze-600 hover:bg-bronze-700 text-white font-semibold shadow-sm">บันทึกข้อมูลทรัพย์</button>
+          <button type="submit" id="edSaveSubmitBtn" class="px-6 py-2.5 rounded-xl bg-bronze-600 hover:bg-bronze-700 text-white font-semibold shadow-sm">บันทึกข้อมูลทรัพย์</button>
         </div>
       </form>
     </div>
@@ -856,22 +887,18 @@
 
   <script>
     // =========================================================================
-    // 1. SUPABASE CONFIGURATION (ใส่ค่าตรงนี้ หรือกรอกในหน้าหลังบ้านก็ได้)
+    // 1. SUPABASE CONFIGURATION
     // =========================================================================
     const SUPABASE_CONFIG = {
-   url: "https://bqxikdoisjjximkbxiko.supabase.co",
-  anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJxeGlrZG9pc2pqeGlta2J4aWtvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0MTk5MDQsImV4cCI6MjExMTk5NTkwNH0.37xBPjt6iSfOFOE-FZ9FtnMW0e8SXaMnjmdev6XKw2Q"
-};
+      url: "https://bqxikdoisjjximkbxiko.supabase.co",
+      anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJxeGlrZG9pc2pqeGlta2J4aWtvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0MTk5MDQsImV4cCI6MjExMTk5NTkwNH0.37xBPjt6iSfOFOE-FZ9FtnMW0e8SXaMnjmdev6XKw2Q"
+    };
     let sbClient = null;
 
     function initSupabase() {
       const url = (state.settings.supabaseUrl || SUPABASE_CONFIG.url || '').trim();
       const key = (state.settings.supabaseKey || SUPABASE_CONFIG.anonKey || '').trim();
-      if (url && key && window.supabase) {
-        sbClient = window.supabase.createClient(url, key);
-      } else {
-        sbClient = null;
-      }
+      sbClient = (url && key && window.supabase) ? window.supabase.createClient(url, key) : null;
       const badge = document.getElementById('supabaseStatusBadge');
       if (badge) {
         badge.textContent = sbClient ? 'Supabase Connected' : 'Local Mode';
@@ -879,7 +906,6 @@
       }
     }
 
-    // แปลงชื่อคอลัมน์ระหว่าง JS (camelCase) <-> Postgres (snake_case)
     const toDbListing = (i) => ({
       id: i.id, availability: i.availability, date_added: i.dateAdded, type: i.type,
       statuses: i.statuses, province: i.province, district: i.district, subdistrict: i.subdistrict,
@@ -900,7 +926,6 @@
       privateBroker: r.private_broker || {}, images: r.images || [], title: r.title || {}, desc: r.desc || {}
     });
 
-    // Supabase Cloud Service Layer
     const cloud = {
       async pullAll() {
         if (!sbClient) return;
@@ -925,30 +950,15 @@
           saveLocal();
         } catch (e) { console.warn('Supabase pullLeads error:', e); }
       },
-      async upsertListing(item) {
-        if (!sbClient) return;
-        await sbClient.from('listings').upsert(toDbListing(item));
-      },
-      async deleteListing(id) {
-        if (!sbClient) return;
-        await sbClient.from('listings').delete().eq('id', id);
-      },
-      async saveSettings() {
-        if (!sbClient) return;
-        await sbClient.from('site_settings').upsert({ id: 1, config: state.settings, updated_at: new Date().toISOString() });
-      },
-      async insertLead(category, payload) {
-        if (!sbClient) return;
-        await sbClient.from('leads').insert({ category, payload });
-      },
-      async deleteLead(dbId) {
-        if (!sbClient || !dbId) return;
-        await sbClient.from('leads').delete().eq('id', dbId);
-      }
+      async upsertListing(item) { if (sbClient) await sbClient.from('listings').upsert(toDbListing(item)); },
+      async deleteListing(id) { if (sbClient) await sbClient.from('listings').delete().eq('id', id); },
+      async saveSettings() { if (sbClient) await sbClient.from('site_settings').upsert({ id: 1, config: state.settings, updated_at: new Date().toISOString() }); },
+      async insertLead(category, payload) { if (sbClient) await sbClient.from('leads').insert({ category, payload }); },
+      async deleteLead(dbId) { if (sbClient && dbId) await sbClient.from('leads').delete().eq('id', dbId); }
     };
 
     // =========================================================================
-    // 2. STATIC DATA & TRANSLATIONS
+    // 2. STATIC DATA, LOCATION TRANSLATIONS & AUTHENTIC I18N (TH / EN / ZH)
     // =========================================================================
     const FALLBACK_IMG = 'https://placehold.co/800x600/231F1D/CCA070?text=FACTORY+HUB';
     const DEFAULT_HERO_BG = 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=80';
@@ -985,99 +995,205 @@
       ]
     };
 
+    // Localized Province & Industrial District Names (TH -> EN / ZH)
+    const PLACE_I18N = {
+      'กรุงเทพมหานคร': { en: 'Bangkok', zh: '曼谷' },
+      'สมุทรปราการ': { en: 'Samut Prakan', zh: '北榄府' },
+      'ชลบุรี': { en: 'Chonburi', zh: '春武里府' },
+      'ระยอง': { en: 'Rayong', zh: '罗勇府' },
+      'ฉะเชิงเทรา': { en: 'Chachoengsao', zh: '北柳府' },
+      'ปราจีนบุรี': { en: 'Prachinburi', zh: '巴真府' },
+      'ปทุมธานี': { en: 'Pathum Thani', zh: '巴吞他尼府' },
+      'นนทบุรี': { en: 'Nonthaburi', zh: '暖武里府' },
+      'สมุทรสาคร': { en: 'Samut Sakhon', zh: '龙仔厝府' },
+      'นครปฐม': { en: 'Nakhon Pathom', zh: '佛统府' },
+      'พระนครศรีอยุธยา': { en: 'Ayutthaya', zh: '大城府' },
+      'บางพลี': { en: 'Bang Phli', zh: '挽披' },
+      'บางเสาธง': { en: 'Bang Sao Thong', zh: '挽骚通' },
+      'บางบ่อ': { en: 'Bang Bo', zh: '挽波' },
+      'เมืองสมุทรปราการ': { en: 'Mueang Samut Prakan', zh: '北榄市区' },
+      'พระประแดง': { en: 'Phra Pradaeng', zh: '帕巴登' },
+      'พระสมุทรเจดีย์': { en: 'Phra Samut Chedi', zh: '帕萨穆杰迪' },
+      'ลาดกระบัง': { en: 'Lat Krabang', zh: '拉卡邦' },
+      'มีนบุรี': { en: 'Min Buri', zh: '民武里' },
+      'หนองจอก': { en: 'Nong Chok', zh: '农卓' },
+      'บางนา': { en: 'Bang Na', zh: '邦纳' },
+      'ประเวศ': { en: 'Prawet', zh: '巴威' },
+      'บางขุนเทียน': { en: 'Bang Khun Thian', zh: '邦坤天' },
+      'ศรีราชา': { en: 'Sriracha', zh: '是拉差' },
+      'บ่อวิน': { en: 'Bowin', zh: '博温' },
+      'พานทอง': { en: 'Phan Thong', zh: '攀通' },
+      'พนัสนิคม': { en: 'Phanat Nikhom', zh: '帕那尼空' },
+      'บ้านบึง': { en: 'Ban Bueng', zh: '班邦' },
+      'บางละมุง': { en: 'Bang Lamung', zh: '挽腊茫' },
+      'สัตหีบ': { en: 'Sattahip', zh: '梭桃邑' },
+      'เมืองชลบุรี': { en: 'Mueang Chonburi', zh: '春武里市区' },
+      'ปลวกแดง': { en: 'Pluak Daeng', zh: '普罗登' },
+      'นิคมพัฒนา': { en: 'Nikhom Phatthana', zh: '尼空帕塔纳' },
+      'บ้านค่าย': { en: 'Ban Khai', zh: '班凯' },
+      'บ้านฉาง': { en: 'Ban Chang', zh: '班昌' },
+      'เมืองระยอง': { en: 'Mueang Rayong', zh: '罗勇市区' },
+      'บางปะกง': { en: 'Bang Pakong', zh: '挽巴功' },
+      'แปลงยาว': { en: 'Plaeng Yao', zh: '邦耀' },
+      'บ้านโพธิ์': { en: 'Ban Pho', zh: '班坡' },
+      'กบินทร์บุรี': { en: 'Kabin Buri', zh: '甲民武里' },
+      'ศรีมหาโพธิ': { en: 'Si Maha Phot', zh: '诗玛哈坡' },
+      'คลองหลวง': { en: 'Khlong Luang', zh: '空銮' },
+      'คลองหนึ่ง': { en: 'Khlong Nueng', zh: '空暖' },
+      'ลำลูกกา': { en: 'Lam Luk Ka', zh: '南律加' },
+      'ธัญบุรี': { en: 'Thanyaburi', zh: '探耶武里' },
+      'ลาดหลุมแก้ว': { en: 'Lat Lum Kaeo', zh: '拉伦胶' },
+      'ไทรน้อย': { en: 'Sai Noi', zh: '赛诺' },
+      'บางบัวทอง': { en: 'Bang Bua Thong', zh: '挽磨通' },
+      'บางใหญ่': { en: 'Bang Yai', zh: '挽艾' },
+      'ปากเกร็ด': { en: 'Pak Kret', zh: '北革' },
+      'เมืองนนทบุรี': { en: 'Mueang Nonthaburi', zh: '暖武里市区' },
+      'กระทุ่มแบน': { en: 'Krathum Baen', zh: '甲通班' },
+      'เมืองสมุทรสาคร': { en: 'Mueang Samut Sakhon', zh: '龙仔厝市区' },
+      'สามพราน': { en: 'Sam Phran', zh: '三攀' },
+      'นครชัยศรี': { en: 'Nakhon Chai Si', zh: '那空猜西' },
+      'บางปะอิน': { en: 'Bang Pa-in', zh: '挽巴茵' },
+      'วังน้อย': { en: 'Wang Noi', zh: '旺诺' },
+      'อุทัย': { en: 'Uthai', zh: '乌泰' }
+    };
+
+    function locPlace(name, lang = state.lang) {
+      if (!name || lang === 'th') return name || '';
+      const hit = PLACE_I18N[name.trim()];
+      return hit ? (hit[lang] || name) : name;
+    }
+
+    function locUnitText(text, lang = state.lang) {
+      if (!text || lang === 'th') return text || '-';
+      if (lang === 'en') {
+        return String(text).replace(/ไร่/g, 'Rai').replace(/ตร\.ว\./g, 'sq.wah').replace(/ตร\.ม\./g, 'sq.m.').replace(/ม\./g, 'm').replace(/ตัน/g, 'tons');
+      }
+      return String(text).replace(/ไร่/g, '莱').replace(/ตร\.ว\./g, '平方哇').replace(/ตร\.ม\./g, '㎡').replace(/ม\./g, '米').replace(/ตัน/g, '吨');
+    }
+
     const I18N = {
       th: {
         flag: '🇹🇭', code: 'TH', brandSubtitle: 'โกดัง โรงงาน และที่ดินอุตสาหกรรม',
         navHome: 'รายการทรัพย์', navConsign: 'ฝากทรัพย์กับเรา', navServicesFaq: 'บริการ & FAQ', zoneMapBtn: 'ดูพิกัดโซนโดยประมาณ (Google Maps)', sfModalTitle: 'บริการของเรา & คำถามที่พบบ่อย (FAQ)', navConsignShort: 'ฝากทรัพย์', navRequest: 'ฝากหาทรัพย์', navContact: 'ติดต่อเรา',
+        floatingContact: 'ติดต่อทีมขาย', advisoryTag: 'ที่ปรึกษาอสังหาริมทรัพย์อุตสาหกรรม',
         consignEyebrow: 'สำหรับเจ้าของโกดัง โรงงาน และที่ดิน', consignBannerTitle: 'มีทรัพย์อยากปล่อยเช่าหรือขาย? ฝากทรัพย์กับเราได้ใน 1 นาที', consignBannerDesc: 'ส่งข้อมูลเบื้องต้นและรูปถ่ายจากมือถือได้ทันที ทีมงานช่วยทำการตลาดตรงกลุ่มนักลงทุนไทย-จีน ไม่มีค่าใช้จ่ายล่วงหน้า', consignBannerBtn: 'ฝากขาย / ฝากเช่าทรัพย์',
-        consignModalTitle: 'ฝากขาย / ฝากเช่าทรัพย์กับเรา', consignModalSub: 'กรอกแค่ข้อมูลหลัก + แนบรูปได้เลย ใช้เวลาไม่ถึง 1 นาที',
+        consignModalTitle: 'ฝากขาย / ฝากเช่าทรัพย์กับเรา', consignModalSub: 'กรอกข้อมูลสเปกและแนบรูป ทีมงานช่วยทำการตลาดตรงกลุ่มนักลงทุนไทย-จีน',
         conDealLabel: '1. ต้องการฝากทำรายการแบบไหน?', conDealRent: 'ปล่อยเช่า', conDealSale: 'ขาย', conDealBoth: 'เช่าและขาย',
-        conTypeLabel: '2. ประเภททรัพย์ของคุณ', conLocLabel: 'ทำเล / จังหวัด *', conAreaLabel: 'ขนาดพื้นที่ (ตร.ม. หรือ ไร่) *', conPriceLabel: 'ราคาที่ต้องการ (บาท) *', conZoningLabel: 'สีผังเมือง / จุดเด่น (ถ้าทราบ)',
-        conPhotoBtn: 'แนบรูปทรัพย์จากมือถือ / คอม (เลือกหลายรูปได้)', conOwnerName: 'ชื่อเจ้าของทรัพย์ / ผู้ติดต่อ *', conSubmitBtn: 'ส่งข้อมูลฝากทรัพย์ให้ทีมงาน', consignSavedToast: 'ส่งข้อมูลฝากทรัพย์เรียบร้อยแล้ว!',
-        shortlistLabel: 'สนใจ', shortlistTitle: 'รายการที่สนใจ (Shortlist)', shortlistInquireAll: 'ส่งรายการทั้งหมดสอบถามทีมขาย', shortlistCopyAll: 'คัดลอกลิสต์ทั้งหมดส่ง LINE / WeChat',
+        conTypeLabel: '2. ประเภททรัพย์ของคุณ', conSec3Title: '3. ทำเล ขนาดพื้นที่ และราคา', conSec4Title: '4. จุดเด่นและสิ่งอำนวยความสะดวก (เลือกได้หลายข้อ)',
+        conSubdistLabel: 'ตำบล / นิคมฯ / ถนน', phConSubdist: 'เช่น บ่อวิน / อมตะซิตี้', conAreaLabel: 'พื้นที่อาคาร (ตร.ม.) *', conLandLabel: 'ขนาดที่ดิน (ไร่/ตร.ว.)', phConLand: 'เช่น 3 ไร่',
+        conPriceLabel: 'ราคาที่ต้องการ (บาท) *', phConPrice: 'เช่น เช่า 250,000/ด. หรือ ขาย 45 ลบ.', conMapLabel: 'ลิงก์ Google Maps (ถ้ามี)', phConNote: 'รายละเอียดเพิ่มเติม เช่น เงื่อนไขมัดจำ, ขนาดหม้อแปลง, พร้อมเข้าอยู่เมื่อไหร่...',
+        feat3Phase: '⚡ ไฟ 3 เฟส', featRorNgor4: '📄 ขอใบ รง.4 ได้', featOffice: '🏢 มีออฟฟิศ', featCrane: '🏗️ มีเครน', featDock: '🚛 Loading Dock', feat40ft: '📦 ตู้ 40 ฟุตเข้าได้',
+        conRoleLabel: 'สถานะผู้ฝาก', roleDirect: 'เจ้าของทรัพย์โดยตรง', roleCoAgent: 'ตัวแทน / นายหน้า (Co-Agent)',
+        conPhotoBtn: 'แนบรูปทรัพย์จากมือถือ / คอม (เลือกได้สูงสุด 6 รูป)', conOwnerName: 'ชื่อผู้ติดต่อ *', conSubmitBtn: 'ส่งข้อมูลฝากทรัพย์ให้ทีมงาน', consignSavedToast: 'ส่งข้อมูลฝากทรัพย์เรียบร้อยแล้ว! ทีมงานจะติดต่อกลับโดยเร็ว',
+        shortlistLabel: 'สนใจ', shortlistTitle: 'รายการที่สนใจ (Shortlist)', shortlistEmpty: 'ยังไม่มีรายการที่บันทึกไว้\nกดรูปหัวใจบนการ์ดทรัพย์เพื่อเก็บไว้สอบถามพร้อมกัน', shortlistInquireAll: 'ส่งรายการทั้งหมดสอบถามทีมขาย', shortlistCopyAll: 'คัดลอกลิสต์ทั้งหมดส่ง LINE / WeChat',
         heroEyebrow: 'คัดสรรโกดัง โรงงาน และที่ดินอุตสาหกรรม • กทม. & EEC', heroTitle: 'ค้นหาพื้นที่อุตสาหกรรมที่ลงตัวสำหรับธุรกิจคุณ', heroSubtitle: 'เรียบง่าย ค้นหาไว พร้อมข้อมูลสเปกครบและใบสรุปสำหรับตัดสินใจ', heroPlaceholder: 'พิมพ์ทำเล จังหวัด หรือรหัสประกาศ...',
         filterBtn: 'ตัวกรอง', searchBtn: 'ค้นหา', filterDrawerTitle: 'ค้นหาและกรองทรัพย์อย่างละเอียด',
-        fStatusLabel: 'สถานะการทำรายการ', statusRent: 'เช่า', statusSale: 'ขาย', fTypeLabel: 'ประเภท',
-        typeAll: 'ทั้งหมด', typeWarehouse: 'โกดัง', typeFactory: 'โรงงานและโกดัง', typeLand: 'ที่ดินอุตสาหกรรม',
-        selectProvince: 'จังหวัด', selectDistrict: 'อำเภอ / เขต', allOpt: 'ทั้งหมด',
-        fAreaLabel: 'พื้นที่ใช้สอย (ตร.ม.)', fRentLabel: 'งบค่าเช่า (บาท/เดือน)', fSaleLabel: 'งบราคาขาย (บาท)', fFloorLoadLabel: 'รับน้ำหนักพื้น (ตัน)', fTruckLabel: 'ขนาดรถที่รองรับ',
+        phMin: 'ต่ำสุด', phMax: 'สูงสุด', phFloorLoad: 'ขั้นต่ำ เช่น 3',
+        fStatusLabel: 'สถานะการทำรายการ', statusRent: 'เช่า', statusSale: 'ขาย', statusBuy: 'ซื้อ', statusRentOrBuy: 'เช่าหรือซื้อ', fTypeLabel: 'ประเภท',
+        typeAll: 'ทั้งหมด', typeWarehouse: 'โกดัง', typeFactory: 'โรงงานและโกดัง', typeFactoryShort: 'โรงงาน', typeLand: 'ที่ดินอุตสาหกรรม', typeLandShort: 'ที่ดิน',
+        selectProvince: 'จังหวัด', selectDistrict: 'อำเภอ / เขต', allOpt: 'ทั้งหมด', chooseProvOpt: '-- เลือกจังหวัด --', chooseDistOpt: '-- เลือกอำเภอ / เขต --',
+        fAreaLabel: 'พื้นที่ใช้สอย (ตร.ม.)', fRentLabel: 'งบค่าเช่า (บาท/เดือน)', fSaleLabel: 'งบราคาขาย (บาท)', fFloorLoadLabel: 'รับน้ำหนักพื้น (ตัน/ตร.ม.)', fTruckLabel: 'ขนาดรถที่รองรับ',
         threePhaseText: 'ไฟ 3 เฟส พร้อมหม้อแปลงส่วนตัว', fZoningLabel: 'ประเภทผังเมือง', fLicensesLabel: 'ใบอนุญาต', applyFilter: 'แสดงผลลัพธ์', resetFilter: 'ล้างตัวกรอง',
         sortNewest: 'ใหม่ล่าสุด', sortRentAsc: 'ค่าเช่า: ต่ำ → สูง', sortRentDesc: 'ค่าเช่า: สูง → ต่ำ', sortAreaDesc: 'พื้นที่: มาก → น้อย',
-        totalAssets: (n) => `${n} รายการ`, rentPrefix: 'เช่า', salePrefix: 'ขาย', perMonth: '/ เดือน', perSqm: 'ตร.ม.',
+        totalAssets: (n) => `${n} รายการ`, rentPrefix: 'เช่า', salePrefix: 'ขาย', perMonth: '/ เดือน', perSqm: 'ตร.ม.', prevPage: 'ก่อนหน้า', nextPage: 'ถัดไป',
         availLabels: { available: 'ว่าง', reserved: 'ติดจอง', closed: 'ปิดดีลแล้ว' },
         emptyTitle: 'ไม่พบทรัพย์ที่ตรงกับเงื่อนไข', emptyDesc: 'ลองปรับตัวกรอง หรือกดฝากความต้องการหาทรัพย์ให้ทีมงานช่วยคัดให้ครับ',
         consultTitle: 'ยังไม่เจอทรัพย์ที่ใช่? ฝากสเปกให้เราช่วยหา', consultDesc: 'ทีมงานคัดสรรโกดัง โรงงานพื้นที่สีม่วง และที่ดินอุตสาหกรรมในกรุงเทพฯ และ EEC รองรับภาษาไทย อังกฤษ และจีน', contactDirectBtn: 'ติดต่อทีมขายโดยตรง',
-        specHeading: 'ข้อมูลจำเพาะทรัพย์สิน', calcHeading: 'คำนวณค่าใช้จ่ายเบื้องต้น', descHeading: 'รายละเอียดเพิ่มเติม',
+        specHeading: 'ข้อมูลจำเพาะทรัพย์สิน', specHeight: 'ความสูงเคลียร์', specPower: 'ระบบไฟฟ้า', power3Phase: 'ไฟ 3 เฟส + หม้อแปลงส่วนตัว', powerStd: 'ไฟฟ้ามาตรฐาน',
+        calcHeading: 'คำนวณค่าใช้จ่ายเบื้องต้น', calcDeposit: 'เงินประกัน (เดือน)', calcAdvance: 'ค่าเช่าล่วงหน้า (เดือน)', calcMoveIn: 'ยอดชำระแรกเข้าโดยประมาณ:',
+        calcPerSqm: 'ต่อ ตร.ม.', calcPerSqWah: 'ต่อ ตร.ว.', calcPerRai: 'ต่อ ไร่', calcTransfer: 'ค่าโอน (2%)', calcMillion: 'ลบ.', calcContactPrice: 'ติดต่อสอบถามราคาโดยตรง',
+        descHeading: 'รายละเอียดเพิ่มเติม', shareLinkBtn: 'แชร์ลิงก์', shareCopiedToast: 'คัดลอกลิงก์ทรัพย์นี้แล้ว พร้อมส่งให้ลูกค้า',
         addShortlistBtn: 'เก็บในรายการสนใจ', savedShortlistBtn: 'อยู่ในรายการสนใจแล้ว', factSheetBtn: 'พิมพ์ / บันทึก Fact Sheet', factSheetModalTitle: 'ใบสรุปข้อมูลทรัพย์ (Property Fact Sheet)',
         downloadHtmlBtn: 'บันทึกไฟล์ (.html)', printPdfBtn: 'พิมพ์ / บันทึก PDF', inquireThisBtn: 'สอบถาม / นัดชมทรัพย์นี้',
+        inquireSinglePrefix: 'สนใจทรัพย์รหัส', inquireMultiPrefix: 'สนใจสอบถามรายการทรัพย์:',
         reqModalTitle: 'ฝากหาทรัพย์ (Property Request)', reqModalSub: 'บอกสเปกที่ต้องการ เดี๋ยวทีมงานคัดตัวเลือกส่งให้ครับ', reqZoneLabel: 'ทำเล / จังหวัดที่ต้องการ', reqAreaLabel: 'ขนาดพื้นที่ (ตร.ม. / ไร่)', reqBudgetLabel: 'งบประมาณ', reqNoteLabel: 'เงื่อนไขเพิ่มเติม', reqSubmitBtn: 'ส่งความต้องการหาทรัพย์',
-        contactName: 'ชื่อ / บริษัท', contactChannel: 'เบอร์โทร / LINE / WeChat', contactMsg: 'ทรัพย์ที่สนใจ หรือข้อความ', sendInquiryBtn: 'ส่งข้อความติดต่อทีมขาย',
+        contactName: 'ชื่อ / บริษัท', contactChannel: 'เบอร์โทร / LINE / WeChat', contactMsg: 'ทรัพย์ที่สนใจ หรือข้อความ', sendInquiryBtn: 'ส่งข้อความติดต่อทีมขาย', copyBtn: 'คัดลอก',
         copiedToast: 'คัดลอกลงคลิปบอร์ดแล้ว', savedReqToast: 'ส่งคำขอฝากหาทรัพย์เรียบร้อยแล้ว', inquiryToast: 'ส่งข้อความถึงทีมขายเรียบร้อยแล้ว', downloadedToast: 'ดาวน์โหลดไฟล์ใบสรุปข้อมูลทรัพย์แล้ว',
-        zoningLabels: { purple: 'พื้นที่สีม่วง', purple_dot: 'พื้นที่สีม่วงลาย', freezone: 'เขตฟรีโซน', industrial_estate: 'นิคมอุตสาหกรรม', orange: 'พื้นที่สีส้ม/เหลือง' },
+        zoningLabels: { purple: 'พื้นที่สีม่วง (อุตสาหกรรม)', purple_dot: 'พื้นที่สีม่วงลาย (คลังสินค้า)', freezone: 'เขตฟรีโซน (Free Zone)', industrial_estate: 'นิคมอุตสาหกรรม', orange: 'พื้นที่สีส้ม/เหลือง', unknown: 'ไม่ทราบสีผังเมือง' },
         licenseLabels: { rorngor4: 'ใบ รง.4', warehouse_lic: 'ใบอนุญาตโกดัง', freezone_lic: 'เขตปลอดอากร' },
         truckLabels: { all: 'ทั้งหมด', '4w': 'รถ 4 ล้อ', '6w': 'รถ 6 ล้อ', '10w': 'รถ 10 ล้อ', '20ft_front': 'ตู้ 20 ฟุต (ด้านหน้า)', '20ft_inside': 'ตู้ 20 ฟุต (เข้าภายใน)', '40ft_front': 'ตู้ 40 ฟุต (ด้านหน้า)', '40ft_inside': 'ตู้ 40 ฟุต (เข้าภายใน)' }
       },
       en: {
         flag: '🇬🇧', code: 'EN', brandSubtitle: 'Warehouses, Factories & Industrial Land',
         navHome: 'Properties', navConsign: 'List Property', navServicesFaq: 'Services & FAQ', zoneMapBtn: 'View Approximate Zone (Google Maps)', sfModalTitle: 'Our Services & FAQ', navConsignShort: 'List', navRequest: 'Property Request', navContact: 'Contact',
-        consignEyebrow: 'FOR WAREHOUSE, FACTORY & LAND OWNERS', consignBannerTitle: 'Own an Industrial Property? List With Us in 1 Minute', consignBannerDesc: 'Submit key details and photos directly from your phone.', consignBannerBtn: 'List Property for Rent / Sale',
-        consignModalTitle: 'List Your Property With Us', consignModalSub: 'Quick 1-minute submission',
-        conDealLabel: '1. Listing Purpose', conDealRent: 'For Rent', conDealSale: 'For Sale', conDealBoth: 'Rent & Sale',
-        conTypeLabel: '2. Property Type', conLocLabel: 'Location / Province *', conAreaLabel: 'Area (sq.m. or Rai) *', conPriceLabel: 'Asking Price (THB) *', conZoningLabel: 'Zoning / Highlights',
-        conPhotoBtn: 'Attach Photos from Device', conOwnerName: 'Owner / Contact Name *', conSubmitBtn: 'Submit Property', consignSavedToast: 'Property submitted!',
-        shortlistLabel: 'Shortlist', shortlistTitle: 'Saved Shortlist', shortlistInquireAll: 'Inquire About All Saved', shortlistCopyAll: 'Copy List for LINE / WeChat',
-        heroEyebrow: 'CURATED INDUSTRIAL PROPERTIES • BANGKOK & EEC', heroTitle: 'Find the Right Industrial Space for Your Business', heroSubtitle: 'Clean browsing, full specs, cost estimates, and printable fact sheets.', heroPlaceholder: 'Search location, province, or listing ID...',
-        filterBtn: 'Filters', searchBtn: 'Search', filterDrawerTitle: 'Filter Properties',
-        fStatusLabel: 'Transaction', statusRent: 'Rent', statusSale: 'Sale', fTypeLabel: 'Property Type',
-        typeAll: 'All', typeWarehouse: 'Warehouse', typeFactory: 'Factory & Warehouse', typeLand: 'Industrial Land',
-        selectProvince: 'Province', selectDistrict: 'District', allOpt: 'All',
-        fAreaLabel: 'Usable Area (sq.m.)', fRentLabel: 'Monthly Rent (THB)', fSaleLabel: 'Sale Price (THB)', fFloorLoadLabel: 'Floor Load (t/m²)', fTruckLabel: 'Truck Access',
+        floatingContact: 'Contact Sales', advisoryTag: 'Personal Industrial Advisory',
+        consignEyebrow: 'FOR WAREHOUSE, FACTORY & LAND OWNERS', consignBannerTitle: 'Own an Industrial Property? List With Us in 1 Minute', consignBannerDesc: 'Submit key specs and photos directly from your device. We market directly to qualified local & international investors with zero upfront fee.', consignBannerBtn: 'List Property for Lease / Sale',
+        consignModalTitle: 'List Your Property With Us', consignModalSub: 'Submit your property specs & photos to reach qualified industrial buyers and tenants',
+        conDealLabel: '1. Listing Purpose', conDealRent: 'For Lease', conDealSale: 'For Sale', conDealBoth: 'Lease & Sale',
+        conTypeLabel: '2. Property Type', conSec3Title: '3. Location, Size & Pricing', conSec4Title: '4. Key Facilities & Highlights (Select all that apply)',
+        conSubdistLabel: 'Sub-district / Industrial Estate', phConSubdist: 'e.g. Bowin / Amata City', conAreaLabel: 'Building Area (sq.m.) *', conLandLabel: 'Land Size (Rai)', phConLand: 'e.g. 3 Rai',
+        conPriceLabel: 'Asking Price (THB) *', phConPrice: 'e.g. 250,000/mo or 45M THB', conMapLabel: 'Google Maps Link (Optional)', phConNote: 'Additional terms: deposit, transformer kVA, availability date...',
+        feat3Phase: '⚡ 3-Phase Power', featRorNgor4: '📄 Ror Ngor 4 Eligible', featOffice: '🏢 Built-in Office', featCrane: '🏗️ Overhead Crane', featDock: '🚛 Loading Dock', feat40ft: '📦 40ft Container Access',
+        conRoleLabel: 'Submitted By', roleDirect: 'Direct Owner', roleCoAgent: 'Co-Agent / Broker',
+        conPhotoBtn: 'Attach Property Photos (Up to 6 images)', conOwnerName: 'Contact Name *', conSubmitBtn: 'Submit Property Listing', consignSavedToast: 'Property submitted! Our team will review and contact you shortly.',
+        shortlistLabel: 'Shortlist', shortlistTitle: 'Saved Shortlist', shortlistEmpty: 'No saved properties yet.\nTap the heart icon on any listing to compare or inquire together.', shortlistInquireAll: 'Inquire About All Saved', shortlistCopyAll: 'Copy List for LINE / WeChat',
+        heroEyebrow: 'CURATED INDUSTRIAL PROPERTIES • GREATER BANGKOK & EEC', heroTitle: 'Find the Right Industrial Space for Your Business', heroSubtitle: 'Verified specs, instant cost estimator, and printable client Fact Sheets.', heroPlaceholder: 'Search location, province, or listing ID...',
+        filterBtn: 'Filters', searchBtn: 'Search', filterDrawerTitle: 'Advanced Property Filters',
+        phMin: 'Min', phMax: 'Max', phFloorLoad: 'Min e.g. 3',
+        fStatusLabel: 'Transaction', statusRent: 'Lease', statusSale: 'Sale', statusBuy: 'Buy', statusRentOrBuy: 'Lease or Buy', fTypeLabel: 'Property Type',
+        typeAll: 'All', typeWarehouse: 'Warehouse', typeFactory: 'Factory & Warehouse', typeFactoryShort: 'Factory', typeLand: 'Industrial Land', typeLandShort: 'Land',
+        selectProvince: 'Province', selectDistrict: 'District', allOpt: 'All', chooseProvOpt: '-- Select Province --', chooseDistOpt: '-- Select District --',
+        fAreaLabel: 'Usable Area (sq.m.)', fRentLabel: 'Monthly Rent (THB)', fSaleLabel: 'Sale Price (THB)', fFloorLoadLabel: 'Floor Load (t/sq.m.)', fTruckLabel: 'Truck Access',
         threePhaseText: '3-Phase Power with Private Transformer', fZoningLabel: 'Zoning', fLicensesLabel: 'Licenses', applyFilter: 'Show Results', resetFilter: 'Reset',
         sortNewest: 'Newest', sortRentAsc: 'Rent: Low → High', sortRentDesc: 'Rent: High → Low', sortAreaDesc: 'Area: Large → Small',
-        totalAssets: (n) => `${n} Properties`, rentPrefix: 'Rent', salePrefix: 'Sale', perMonth: '/ mo', perSqm: 'sq.m.',
+        totalAssets: (n) => `${n} Properties`, rentPrefix: 'Lease', salePrefix: 'Sale', perMonth: '/ mo', perSqm: 'sq.m.', prevPage: 'Prev', nextPage: 'Next',
         availLabels: { available: 'Available', reserved: 'Reserved', closed: 'Closed' },
-        emptyTitle: 'No matching properties found', emptyDesc: 'Try adjusting your filters or submit a Property Request.',
-        consultTitle: 'Need a Custom Space? Tell Us Your Specs', consultDesc: 'We source purple-zone factories, Free Zone warehouses, and EEC industrial land (TH / EN / ZH).', contactDirectBtn: 'Contact Sales Directly',
-        specHeading: 'Technical Specifications', calcHeading: 'Cost & Price Estimator', descHeading: 'Description',
+        emptyTitle: 'No matching properties found', emptyDesc: 'Try adjusting your filters or submit a custom Property Request.',
+        consultTitle: 'Need a Custom Space? Tell Us Your Specs', consultDesc: 'We source Purple-Zone factories, Free Zone warehouses, and EEC industrial land tailored to your licensing & budget needs (TH / EN / ZH).', contactDirectBtn: 'Contact Sales Directly',
+        specHeading: 'Technical Specifications', specHeight: 'Clear Height', specPower: 'Power Supply', power3Phase: '3-Phase + Private Transformer', powerStd: 'Standard Power',
+        calcHeading: 'Lease & Acquisition Cost Estimator', calcDeposit: 'Security Deposit (mo)', calcAdvance: 'Advance Rent (mo)', calcMoveIn: 'Est. Upfront Move-in:',
+        calcPerSqm: 'Per sq.m.', calcPerSqWah: 'Per sq.wah', calcPerRai: 'Per Rai', calcTransfer: 'Transfer Fee (2%)', calcMillion: 'M', calcContactPrice: 'Contact us for pricing',
+        descHeading: 'Property Details', shareLinkBtn: 'Share Link', shareCopiedToast: 'Property link copied! Ready to share.',
         addShortlistBtn: 'Save to Shortlist', savedShortlistBtn: 'Saved in Shortlist', factSheetBtn: 'Print / Save Fact Sheet', factSheetModalTitle: 'Property Fact Sheet',
         downloadHtmlBtn: 'Save File (.html)', printPdfBtn: 'Print / Save PDF', inquireThisBtn: 'Inquire / Schedule Viewing',
+        inquireSinglePrefix: 'Inquiry for Property', inquireMultiPrefix: 'Inquiry for Properties:',
         reqModalTitle: 'Property Request', reqModalSub: 'Share your requirements and our advisor will shortlist matching options.', reqZoneLabel: 'Preferred Location', reqAreaLabel: 'Required Area', reqBudgetLabel: 'Budget', reqNoteLabel: 'Additional Specs', reqSubmitBtn: 'Submit Request',
-        contactName: 'Name / Company', contactChannel: 'Phone / LINE / WeChat', contactMsg: 'Message / Property IDs', sendInquiryBtn: 'Send Inquiry',
-        copiedToast: 'Copied to clipboard', savedReqToast: 'Property request submitted!', inquiryToast: 'Inquiry sent!', downloadedToast: 'Fact Sheet downloaded',
-        zoningLabels: { purple: 'Purple Zone', purple_dot: 'Light Purple', freezone: 'Free Zone', industrial_estate: 'Industrial Estate', orange: 'Orange/Yellow' },
-        licenseLabels: { rorngor4: 'Ror Ngor 4', warehouse_lic: 'Warehouse License', freezone_lic: 'Free Zone' },
-        truckLabels: { all: 'All', '4w': '4-Wheel', '6w': '6-Wheel', '10w': '10-Wheel', '20ft_front': '20ft (Front)', '20ft_inside': '20ft (Drive-in)', '40ft_front': '40ft (Front)', '40ft_inside': '40ft (Drive-in)' }
+        contactName: 'Name / Company', contactChannel: 'Phone / LINE / WeChat', contactMsg: 'Message / Property IDs', sendInquiryBtn: 'Send Inquiry', copyBtn: 'Copy',
+        copiedToast: 'Copied to clipboard', savedReqToast: 'Property request submitted! We will contact you soon.', inquiryToast: 'Inquiry sent! Our advisor will reply shortly.', downloadedToast: 'Fact Sheet downloaded',
+        zoningLabels: { purple: 'Purple Zone (Industrial)', purple_dot: 'Light Purple (Warehouse)', freezone: 'Free Zone', industrial_estate: 'Industrial Estate (IEAT)', orange: 'Orange / Yellow Zone', unknown: 'Unsure of Zoning' },
+        licenseLabels: { rorngor4: 'Ror Ngor 4 License', warehouse_lic: 'Warehouse License', freezone_lic: 'Free Zone Permit' },
+        truckLabels: { all: 'All', '4w': '4-Wheel', '6w': '6-Wheel', '10w': '10-Wheel', '20ft_front': '20ft Container (Front)', '20ft_inside': '20ft Container (Drive-in)', '40ft_front': '40ft Container (Front)', '40ft_inside': '40ft Container (Drive-in)' }
       },
       zh: {
         flag: '🇨🇳', code: 'ZH', brandSubtitle: '泰国厂房、仓库与工业用地',
         navHome: '房源列表', navConsign: '业主放盘', navServicesFaq: '服务与问答', zoneMapBtn: '查看大致区域位置 (Google Maps)', sfModalTitle: '专业服务与常见问题 (FAQ)', navConsignShort: '放盘', navRequest: '委托选址', navContact: '联系我们',
-        consignEyebrow: '厂房、仓库与工业地业主专区', consignBannerTitle: '有厂房、仓库或工业用地出租/出售？1分钟快速委托放盘', consignBannerDesc: '直接上传手机照片与基本信息，精准对接中泰两地优质企业。', consignBannerBtn: '立即委托放盘',
-        consignModalTitle: '业主委托放盘', consignModalSub: '1分钟快速填写基本信息并上传现场照片',
+        floatingContact: '联系顾问', advisoryTag: '泰国工业地产专属顾问',
+        consignEyebrow: '厂房、仓库与工业地业主专区', consignBannerTitle: '有厂房、仓库或工业用地出租/出售？1分钟快速委托放盘', consignBannerDesc: '直接上传实拍照片与技术参数，精准对接中泰两地优质制造与物流企业，无任何前期费用。', consignBannerBtn: '立即委托放盘',
+        consignModalTitle: '业主委托放盘 (出租 / 出售)', consignModalSub: '填写物业参数并上传照片，精准触达中泰投资客户',
         conDealLabel: '1. 委托类型', conDealRent: '出租', conDealSale: '出售', conDealBoth: '租售均可',
-        conTypeLabel: '2. 物业类型', conLocLabel: '区域 / 省份 *', conAreaLabel: '面积 (㎡ 或 莱) *', conPriceLabel: '意向价格 (泰铢) *', conZoningLabel: '土地色块 / 亮点',
-        conPhotoBtn: '上传实拍照片', conOwnerName: '业主姓名 / 联系人 *', conSubmitBtn: '提交放盘信息', consignSavedToast: '放盘信息已提交！',
-        shortlistLabel: '收藏', shortlistTitle: '意向房源清单 (Shortlist)', shortlistInquireAll: '一键咨询全部意向房源', shortlistCopyAll: '复制清单发送至微信 / LINE',
-        heroEyebrow: '严选泰国曼谷周边及 EEC 工业物业', heroTitle: '为您的企业甄选理想厂房与工业用地', heroSubtitle: '界面清爽易用，提供单价测算与可打印客户房源简报。', heroPlaceholder: '输入区域、省份或房源编号...',
+        conTypeLabel: '2. 物业类型', conSec3Title: '3. 区域位置、面积与报价', conSec4Title: '4. 配套设施与亮点（可多选）',
+        conSubdistLabel: '镇区 / 工业园 / 道路', phConSubdist: '如：博温 / 安美德工业园', conAreaLabel: '建筑面积 (㎡) *', conLandLabel: '土地面积 (莱)', phConLand: '如：3 莱',
+        conPriceLabel: '意向价格 (泰铢) *', phConPrice: '如：月租25万 或 售4500万泰铢', conMapLabel: 'Google 地图定位链接（选填）', phConNote: '补充说明：押金方式、变压器容量 (kVA)、可入驻时间等...',
+        feat3Phase: '⚡ 三相工业电', featRorNgor4: '📄 可办 Ror Ngor 4 执照', featOffice: '🏢 带办公区', featCrane: '🏗️ 带行车/天车', featDock: '🚛 装卸货平台', feat40ft: '📦 40尺货柜可进',
+        conRoleLabel: '放盘身份', roleDirect: '房东直放 (Direct Owner)', roleCoAgent: '同行合作 (Co-Agent)',
+        conPhotoBtn: '上传手机 / 电脑实拍照片（最多6张）', conOwnerName: '联系人姓名 *', conSubmitBtn: '提交放盘信息给顾问', consignSavedToast: '放盘信息已提交！顾问审核后将尽快与您联系。',
+        shortlistLabel: '收藏', shortlistTitle: '意向房源清单 (Shortlist)', shortlistEmpty: '暂无收藏房源\n点击房源卡片右上角红心，即可加入清单统一咨询。', shortlistInquireAll: '一键咨询全部意向房源', shortlistCopyAll: '复制清单发送至微信 / LINE',
+        heroEyebrow: '严选泰国大曼谷及 EEC 东部经济走廊工业物业', heroTitle: '为您的企业甄选合规厂房、仓库与工业用地', heroSubtitle: '参数透明、自带首付及单价测算、支持一键导出专业房源简报。', heroPlaceholder: '输入区域、省份或房源编号...',
         filterBtn: '筛选', searchBtn: '搜索', filterDrawerTitle: '高级筛选条件',
-        fStatusLabel: '交易类型', statusRent: '出租', statusSale: '出售', fTypeLabel: '物业类型',
-        typeAll: '全部', typeWarehouse: '仓库', typeFactory: '厂房与仓库', typeLand: '工业用地',
-        selectProvince: '省份', selectDistrict: '区 / 县', allOpt: '全部',
-        fAreaLabel: '使用面积 (㎡)', fRentLabel: '月租金 (泰铢)', fSaleLabel: '售价 (泰铢)', fFloorLoadLabel: '承重 (吨/㎡)', fTruckLabel: '货车通行',
-        threePhaseText: '三相电及独立变压器', fZoningLabel: '规划色块', fLicensesLabel: '工业许可', applyFilter: '查看结果', resetFilter: '重置',
+        phMin: '最低', phMax: '最高', phFloorLoad: '最低 如 3',
+        fStatusLabel: '交易类型', statusRent: '出租', statusSale: '出售', statusBuy: '购买', statusRentOrBuy: '租售均可', fTypeLabel: '物业类型',
+        typeAll: '全部', typeWarehouse: '仓库', typeFactory: '厂房与仓库', typeFactoryShort: '厂房', typeLand: '工业用地', typeLandShort: '工业地',
+        selectProvince: '省份', selectDistrict: '区 / 县', allOpt: '全部', chooseProvOpt: '-- 请选择省份 --', chooseDistOpt: '-- 请选择区/县 --',
+        fAreaLabel: '使用面积 (㎡)', fRentLabel: '月租金 (泰铢)', fSaleLabel: '售价 (泰铢)', fFloorLoadLabel: '地面承重 (吨/㎡)', fTruckLabel: '货车通行',
+        threePhaseText: '三相工业电及独立变压器', fZoningLabel: '土地规划色块', fLicensesLabel: '工业许可执照', applyFilter: '查看筛选结果', resetFilter: '重置',
         sortNewest: '最新发布', sortRentAsc: '租金：由低到高', sortRentDesc: '租金：由高到低', sortAreaDesc: '面积：由大到小',
-        totalAssets: (n) => `共 ${n} 套房源`, rentPrefix: '租', salePrefix: '售', perMonth: '/ 月', perSqm: '㎡',
+        totalAssets: (n) => `共 ${n} 套房源`, rentPrefix: '租', salePrefix: '售', perMonth: '/ 月', perSqm: '㎡', prevPage: '上一页', nextPage: '下一页',
         availLabels: { available: '可租售', reserved: '已预订', closed: '已成交' },
-        emptyTitle: '未找到符合条件的房源', emptyDesc: '请放宽筛选条件，或提交委托选址需求。',
-        consultTitle: '未找到合适房源？提交您的选址需求', consultDesc: '我们专注曼谷周边及 EEC 紫色工业区厂房、保税区仓库与工业用地（泰/英/中文）。', contactDirectBtn: '直接联系顾问',
-        specHeading: '房源技术参数', calcHeading: '费用与单价测算', descHeading: '房源详情',
+        emptyTitle: '未找到符合条件的房源', emptyDesc: '请放宽筛选条件，或提交委托选址需求由顾问为您精准匹配。',
+        consultTitle: '未找到合适房源？提交您的选址需求', consultDesc: '专注大曼谷及 EEC 紫色工业区厂房、保税区仓库与工业用地，提供泰/英/中文全程落地服务。', contactDirectBtn: '直接联系顾问',
+        specHeading: '房源技术参数', specHeight: '建筑净高', specPower: '电力配置', power3Phase: '三相工业电 + 独立变压器', powerStd: '标准供电',
+        calcHeading: '租金首付及单价测算', calcDeposit: '押金 (月)', calcAdvance: '预付租金 (月)', calcMoveIn: '预计首付总额 (押+付)：',
+        calcPerSqm: '单价 / ㎡', calcPerSqWah: '单价 / 平方哇', calcPerRai: '单价 / 莱', calcTransfer: '预计过户费 (2%)', calcMillion: '百万', calcContactPrice: '价格面议，欢迎咨询',
+        descHeading: '房源详情', shareLinkBtn: '分享链接', shareCopiedToast: '已复制房源专属链接，可直接发送给客户',
         addShortlistBtn: '加入意向清单', savedShortlistBtn: '已加入清单', factSheetBtn: '打印 / 导出简报', factSheetModalTitle: '房源专属简报 (Fact Sheet)',
         downloadHtmlBtn: '保存文件 (.html)', printPdfBtn: '打印 / 另存 PDF', inquireThisBtn: '咨询 / 预约看厂',
-        reqModalTitle: '委托选址 (Property Request)', reqModalSub: '填写面积、区域与预算，顾问将为您精准匹配。', reqZoneLabel: '意向区域 / 省份', reqAreaLabel: '需求面积', reqBudgetLabel: '预算范围', reqNoteLabel: '其他要求', reqSubmitBtn: '提交选址需求',
-        contactName: '姓名 / 公司', contactChannel: '电话 / 微信 / LINE', contactMsg: '意向房源或留言', sendInquiryBtn: '发送咨询',
-        copiedToast: '已复制到剪贴板', savedReqToast: '选址需求已提交', inquiryToast: '咨询已发送', downloadedToast: '房源简报已下载',
-        zoningLabels: { purple: '紫色工业区', purple_dot: '紫点工业区', freezone: '保税区', industrial_estate: '工业园区', orange: '橙/黄色区' },
-        licenseLabels: { rorngor4: 'Ror Ngor 4 执照', warehouse_lic: '仓储许可', freezone_lic: '保税许可' },
-        truckLabels: { all: '全部', '4w': '4轮货车', '6w': '6轮货车', '10w': '10轮货车', '20ft_front': '20尺(前装)', '20ft_inside': '20尺(入室)', '40ft_front': '40尺(前装)', '40ft_inside': '40尺(入室)' }
+        inquireSinglePrefix: '咨询房源编号', inquireMultiPrefix: '咨询以下意向房源：',
+        reqModalTitle: '委托选址 (Property Request)', reqModalSub: '填写面积、区域与预算，顾问将为您精准匹配合规房源。', reqZoneLabel: '意向区域 / 省份', reqAreaLabel: '需求面积', reqBudgetLabel: '预算范围', reqNoteLabel: '其他要求（色块/执照/行车等）', reqSubmitBtn: '提交选址需求',
+        contactName: '姓名 / 公司', contactChannel: '电话 / 微信 / LINE', contactMsg: '意向房源或留言', sendInquiryBtn: '发送咨询', copyBtn: '复制',
+        copiedToast: '已复制到剪贴板', savedReqToast: '选址需求已提交，顾问将尽快联系您', inquiryToast: '咨询已发送，我们将尽快回复', downloadedToast: '房源简报已下载',
+        zoningLabels: { purple: '紫色工业区', purple_dot: '紫点轻工业区', freezone: '保税区 (Free Zone)', industrial_estate: '工业园区 (IEAT)', orange: '橙/黄色区', unknown: '暂不清楚色块' },
+        licenseLabels: { rorngor4: 'Ror Ngor 4 工厂执照', warehouse_lic: '仓储许可', freezone_lic: '保税许可' },
+        truckLabels: { all: '全部', '4w': '4轮货车', '6w': '6轮货车', '10w': '10轮货车', '20ft_front': '20尺货柜(门前装卸)', '20ft_inside': '20尺货柜(驶入室内)', '40ft_front': '40尺货柜(门前装卸)', '40ft_inside': '40尺货柜(驶入室内)' }
       }
     };
 
@@ -1099,15 +1215,15 @@
         province: 'ปทุมธานี', district: 'คลองหลวง', subdistrict: 'คลองหนึ่ง', areaSqm: 3600, landSizeText: '4 ไร่', clearHeight: '10 ม.', floorLoad: 5, threePhase: true,
         zoning: 'purple', licenses: ['rorngor4', 'warehouse_lic'], truckSize: '40ft_inside', rentPrice: 850000, salePrice: 80000000,
         images: [IMAGES.factoryBlue, IMAGES.interior, IMAGES.glassOffice],
-        title: { th: 'โรงงานและโกดังพื้นที่สีม่วง 3,600 ตร.ม. | คลองหลวง, ปทุมธานี', en: 'Purple-Zone Factory & Warehouse 3,600 sq.m. | Khlong Luang', zh: '紫色工业区标准厂房仓库 3,600㎡ | 巴吞他尼府' },
-        desc: { th: 'โรงงานและโกดังมาตรฐานสูงในพื้นที่สีม่วง ขอใบ รง.4 ได้ พื้นรับน้ำหนัก 5 ตัน/ตร.ม. พร้อมสำนักงาน 2 ชั้น หม้อแปลงไฟฟ้า 3 เฟสส่วนตัว', en: 'High-spec purple-zone factory & warehouse eligible for Ror Ngor 4. 5-ton/sq.m. floor, 2-story office, private 3-phase transformer.', zh: '高标准紫色工业区厂房仓库，可办 Ror Ngor 4 工厂执照，地面承重5吨/㎡。' }
+        title: { th: 'โรงงานและโกดังพื้นที่สีม่วง 3,600 ตร.ม. | คลองหลวง, ปทุมธานี', en: 'Purple-Zone Factory & Warehouse 3,600 sq.m. | Khlong Luang, Pathum Thani', zh: '紫色工业区标准厂房仓库 3,600㎡ | 巴吞他尼府 空銮' },
+        desc: { th: 'โรงงานและโกดังมาตรฐานสูงในพื้นที่สีม่วง ขอใบ รง.4 ได้ พื้นรับน้ำหนัก 5 ตัน/ตร.ม. พร้อมสำนักงาน 2 ชั้น หม้อแปลงไฟฟ้า 3 เฟสส่วนตัว', en: 'High-spec purple-zone factory & warehouse eligible for Ror Ngor 4. 5-ton/sq.m. floor load, 2-story office, private 3-phase transformer.', zh: '高标准紫色工业区厂房仓库，可办 Ror Ngor 4 工厂执照，地面承重5吨/㎡，配两层办公楼与独立三相变压器。' }
       },
       {
         id: 'FH-0601', availability: 'available', dateAdded: '2026-12-03', type: 'warehouse', statuses: ['rent'],
         province: 'สมุทรปราการ', district: 'บางเสาธง', subdistrict: 'บางเสาธง', areaSqm: 4500, landSizeText: '5 ไร่', clearHeight: '12 ม.', floorLoad: 5, threePhase: true,
         zoning: 'freezone', licenses: ['warehouse_lic', 'freezone_lic'], truckSize: '40ft_inside', rentPrice: 720000, salePrice: null,
         images: [IMAGES.logisticsWhite, IMAGES.interior],
-        title: { th: 'โกดังโลจิสติกส์ Free Zone 4,500 ตร.ม. | บางเสาธง, สมุทรปราการ', en: 'Free Zone Logistics Warehouse 4,500 sq.m. | Bang Sao Thong', zh: '保税区 A 级物流仓库 4,500㎡ | 北榄府' },
+        title: { th: 'โกดังโลจิสติกส์ Free Zone 4,500 ตร.ม. | บางเสาธง, สมุทรปราการ', en: 'Free Zone Logistics Warehouse 4,500 sq.m. | Bang Sao Thong, Samut Prakan', zh: '保税区 A 级物流仓库 4,500㎡ | 北榄府 挽骚通' },
         desc: { th: 'คลังสินค้าโลจิสติกส์เกรด A ในเขตปลอดอากร ถนนบางนา-ตราด พร้อม Loading Dock หลายช่อง เพดานสูง 12 เมตร', en: 'Grade-A Free Zone warehouse along Bangna-Trad with hydraulic loading docks and 12m clear height.', zh: '位于 Bangna-Trad 保税区 A 级仓库，配多组液压装卸平台，净高12米。' }
       },
       {
@@ -1115,7 +1231,7 @@
         province: 'ชลบุรี', district: 'ศรีราชา', subdistrict: 'บ่อวิน', areaSqm: 19200, landSizeText: '12 ไร่', clearHeight: '-', floorLoad: 0, threePhase: true,
         zoning: 'purple', licenses: ['rorngor4'], truckSize: '40ft_inside', rentPrice: null, salePrice: 96000000,
         images: [IMAGES.landAerial, IMAGES.factoryBlue],
-        title: { th: 'ที่ดินอุตสาหกรรมถมแล้ว 12 ไร่ พื้นที่สีม่วง EEC | บ่อวิน, ศรีราชา', en: 'Cleared Industrial Land 12 Rai Purple Zone EEC | Bowin, Sriracha', zh: '已平整紫色工业用地 12莱 (19,200㎡) EEC | 春武里府是拉差' },
+        title: { th: 'ที่ดินอุตสาหกรรมถมแล้ว 12 ไร่ พื้นที่สีม่วง EEC | บ่อวิน, ศรีราชา', en: 'Cleared Industrial Land 12 Rai Purple Zone EEC | Bowin, Sriracha', zh: '已平整紫色工业用地 12莱 (19,200㎡) EEC | 春武里府 是拉差' },
         desc: { th: 'ที่ดินสีม่วงแท้ในเขต EEC ถมดินบดอัดแน่นแล้ว ใกล้ทางหลวง 331 และท่าเรือแหลมฉบัง', en: 'Cleared & compacted purple-zone land in EEC near Hwy 331 & Laem Chabang Port.', zh: 'EEC 核心区紫色工业用地，已平整压实，近331公路与林查班港。' }
       }
     ];
@@ -1132,7 +1248,99 @@
     };
 
     // =========================================================================
-    // 3. HELPERS & LOCAL STORAGE
+    // 3. AUTO-TRANSLATION ENGINE (TH -> Authentic EN & ZH Industrial Terms)
+    // =========================================================================
+    const hasThai = (str) => /[\u0E00-\u0E7F]/.test(str || '');
+
+    // Build natural industrial title/desc fallback from structured specs
+    function buildStructuredTranslation(spec, targetLang) {
+      const d = I18N[targetLang];
+      const typeLabel = spec.type === 'factory' ? d.typeFactory : (spec.type === 'land' ? d.typeLand : d.typeWarehouse);
+      const zoneLabel = d.zoningLabels[spec.zoning] || '';
+      const locStr = [locPlace(spec.district, targetLang), locPlace(spec.province, targetLang)].filter(Boolean).join(', ');
+      const areaStr = spec.type === 'land' && spec.landSizeText
+        ? `${locUnitText(spec.landSizeText, targetLang)} (${fmt(spec.areaSqm)} ${d.perSqm})`
+        : `${fmt(spec.areaSqm)} ${d.perSqm}`;
+
+      if (targetLang === 'en') {
+        const zoneShort = zoneLabel ? zoneLabel.replace(/\s*\(.*?\)/g, '') + ' ' : '';
+        const title = `${zoneShort}${typeLabel} ${areaStr}${locStr ? ' | ' + locStr : ''}`;
+        const parts = [
+          `${typeLabel} (${areaStr}) located in ${locStr || 'Thailand'}.`,
+          zoneLabel ? `Zoning: ${zoneLabel}.` : '',
+          spec.floorLoad ? `Floor load: ${spec.floorLoad} tons/sq.m.` : '',
+          spec.clearHeight && spec.clearHeight !== '-' ? `Clear height: ${locUnitText(spec.clearHeight, 'en')}.` : '',
+          spec.threePhase ? 'Equipped with 3-Phase power & private transformer.' : '',
+          (spec.licenses || []).includes('rorngor4') ? 'Eligible for Ror Ngor 4 Factory License.' : ''
+        ].filter(Boolean);
+        return { title, desc: parts.join(' ') };
+      } else {
+        const zoneShort = zoneLabel ? zoneLabel.replace(/\s*\(.*?\)/g, '') : '';
+        const title = `${zoneShort}${typeLabel} ${areaStr}${locStr ? ' | ' + locStr : ''}`;
+        const parts = [
+          `位于${locStr || '泰国'}的${typeLabel}，面积 ${areaStr}。`,
+          zoneLabel ? `规划色块：${zoneLabel}。` : '',
+          spec.floorLoad ? `地面承重 ${spec.floorLoad} 吨/㎡。` : '',
+          spec.clearHeight && spec.clearHeight !== '-' ? `建筑净高 ${locUnitText(spec.clearHeight, 'zh')}。` : '',
+          spec.threePhase ? '配三相工业电及独立变压器。' : '',
+          (spec.licenses || []).includes('rorngor4') ? '支持办理 Ror Ngor 4 工厂执照。' : ''
+        ].filter(Boolean);
+        return { title, desc: parts.join('') };
+      }
+    }
+
+    async function translateThaiText(text, targetLang) {
+      if (!text || !hasThai(text)) return text || '';
+      const pair = targetLang === 'zh' ? 'th|zh-CN' : 'th|en';
+      // Pre-normalize Thai industrial real estate jargon for accurate natural translation
+      let pre = text
+        .replace(/รง\.?\s*4/g, 'Ror Ngor 4')
+        .replace(/พื้นที่สีม่วงลาย/g, targetLang === 'zh' ? '紫点轻工业区' : 'Light Purple Industrial Zone')
+        .replace(/พื้นที่สีม่วง|สีม่วง/g, targetLang === 'zh' ? '紫色工业区' : 'Purple Industrial Zone')
+        .replace(/ฟรีโซน/gi, targetLang === 'zh' ? '保税区 Free Zone' : 'Free Zone')
+        .replace(/ไฟ\s*3\s*เฟส/g, targetLang === 'zh' ? '三相工业电' : '3-Phase Power')
+        .replace(/ตร\.ม\./g, targetLang === 'zh' ? '㎡' : 'sq.m.')
+        .replace(/ตร\.ว\./g, targetLang === 'zh' ? '平方哇' : 'sq.wah')
+        .replace(/ไร่/g, targetLang === 'zh' ? '莱' : 'Rai');
+      try {
+        const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(pre.slice(0, 480))}&langpair=${pair}`);
+        const data = await res.json();
+        const translated = data?.responseData?.translatedText;
+        if (translated && !translated.includes('MYMEMORY WARNING') && !hasThai(translated)) {
+          return translated.trim();
+        }
+      } catch (e) {}
+      return '';
+    }
+
+    async function autoTranslateListingFields(spec, thTitle, thDesc) {
+      const [enT, zhT, enD, zhD] = await Promise.all([
+        translateThaiText(thTitle, 'en'),
+        translateThaiText(thTitle, 'zh'),
+        translateThaiText(thDesc, 'en'),
+        translateThaiText(thDesc, 'zh')
+      ]);
+      const fbEn = buildStructuredTranslation(spec, 'en');
+      const fbZh = buildStructuredTranslation(spec, 'zh');
+      return {
+        enTitle: enT || fbEn.title,
+        zhTitle: zhT || fbZh.title,
+        enDesc: enD || fbEn.desc,
+        zhDesc: zhD || fbZh.desc
+      };
+    }
+
+    // Smart display getter: if user switches to EN/ZH and listing only has Thai text, show natural structured translation automatically
+    function getLocalizedListingText(item, field) {
+      const raw = item[field]?.[state.lang] || item[field]?.th || '';
+      if (state.lang === 'th') return raw;
+      if (raw && !hasThai(raw)) return raw;
+      const fb = buildStructuredTranslation(item, state.lang);
+      return field === 'title' ? fb.title : fb.desc;
+    }
+
+    // =========================================================================
+    // 4. HELPERS & LOCAL STORAGE
     // =========================================================================
     const STORAGE_KEY = 'factory_hub_state_v3';
     const $ = (id) => document.getElementById(id);
@@ -1191,12 +1399,12 @@
     }
 
     function copyText(text, msg) {
-      navigator.clipboard?.writeText(text).then(() => showToast(msg)).catch(() => {
-        const ta = document.createElement('textarea');
-        ta.value = text; ta.style.cssText = 'position:fixed;opacity:0';
-        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
-        showToast(msg);
-      });
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast(msg);
     }
 
     function processUploadedImage(file, applyWatermark, brandText, codeText) {
@@ -1227,6 +1435,10 @@
       });
     }
 
+    function getPropertyShareUrl(id) {
+      return `${location.origin}${location.pathname}?property=${encodeURIComponent(id)}`;
+    }
+
     function buildSocialCaption(item) {
       const s = state.settings;
       const rSqm = item.rentPrice && item.areaSqm ? Math.round(item.rentPrice / item.areaSqm) : null;
@@ -1238,12 +1450,13 @@
         `🟣 ผังเมือง: ${I18N.th.zoningLabels[item.zoning] || item.zoning} | ${item.threePhase ? 'ไฟ 3 เฟส' : 'ไฟฟ้ามาตรฐาน'}`,
         item.rentPrice ? `💰 เช่า: ฿${fmt(item.rentPrice)}/ด. (฿${fmt(rSqm)}/ตร.ม.)` : null,
         item.salePrice ? `🏷️ ขาย: ฿${fmt(item.salePrice)} (฿${fmt(sSqm)}/ตร.ม.)` : null,
+        `🔗 ดูรูปและรายละเอียด: ${getPropertyShareUrl(item.id)}`,
         `📞 ติดต่อ ${s.brandName} | ${[s.phone, s.lineOA, s.wechat ? 'WeChat: ' + s.wechat : '', s.email].filter(Boolean).join(' • ')}`
       ].filter(Boolean).join('\n');
     }
 
     // =========================================================================
-    // 4. UI RENDERING (PUBLIC & ADMIN)
+    // 5. UI RENDERING (PUBLIC & ADMIN)
     // =========================================================================
     function applyCustomTheme() {
       const { accentColor = '#9C6B3B', darkColor = '#231F1D', bgColor = '#F7F3EB' } = state.settings;
@@ -1265,7 +1478,7 @@
 
       document.title = `${s.brandName} — Industrial Real Estate`;
       $('navBrandName').textContent = s.brandName;
-      $('navBrandSubtitle').textContent = s.brandSubtitle || dict.brandSubtitle;
+      $('navBrandSubtitle').textContent = (state.lang === 'th' && s.brandSubtitle) ? s.brandSubtitle : dict.brandSubtitle;
       $('cmBrandName').textContent = s.brandName;
       $('cmAdvisorSubtitle').textContent = s.advisorSubtitle || DEFAULT_SETTINGS.advisorSubtitle;
       $('footerCopyright').textContent = `© 2026 ${s.brandName}. All rights reserved.`;
@@ -1273,14 +1486,14 @@
       $('navLogoBox').innerHTML = s.logoImage ? `<img src="${s.logoImage}" alt="${s.brandName}" class="w-full h-full object-contain bg-white p-0.5" />` : defaultSvg;
 
       $('heroBgImg').src = s.heroBgImage || DEFAULT_HERO_BG;
-      $('heroEyebrowEl').textContent = s.heroEyebrow || dict.heroEyebrow;
-      $('heroTitleEl').textContent = s.heroTitle || dict.heroTitle;
-      $('heroSubtitleEl').textContent = s.heroSubtitle || dict.heroSubtitle;
+      $('heroEyebrowEl').textContent = (state.lang === 'th' && s.heroEyebrow) ? s.heroEyebrow : dict.heroEyebrow;
+      $('heroTitleEl').textContent = (state.lang === 'th' && s.heroTitle) ? s.heroTitle : dict.heroTitle;
+      $('heroSubtitleEl').textContent = (state.lang === 'th' && s.heroSubtitle) ? s.heroSubtitle : dict.heroSubtitle;
       $('consignBannerSection').classList.toggle('hidden', s.showConsignBanner === false);
-      $('consignTitleEl').textContent = s.consignTitle || dict.consignBannerTitle;
-      $('consignDescEl').textContent = s.consignDesc || dict.consignBannerDesc;
-      $('footerConsultTitleEl').textContent = s.footerTitle || dict.consultTitle;
-      $('footerConsultDescEl').textContent = s.footerDesc || dict.consultDesc;
+      $('consignTitleEl').textContent = (state.lang === 'th' && s.consignTitle) ? s.consignTitle : dict.consignBannerTitle;
+      $('consignDescEl').textContent = (state.lang === 'th' && s.consignDesc) ? s.consignDesc : dict.consignBannerDesc;
+      $('footerConsultTitleEl').textContent = (state.lang === 'th' && s.footerTitle) ? s.footerTitle : dict.consultTitle;
+      $('footerConsultDescEl').textContent = (state.lang === 'th' && s.footerDesc) ? s.footerDesc : dict.consultDesc;
       $('floatingContactBtn').classList.toggle('hidden', s.showFloatingContact === false);
 
       const channels = [
@@ -1291,7 +1504,7 @@
       ].filter(Boolean);
 
       $('footerContactChips').innerHTML = channels.map(c => `<button type="button" class="copy-chip inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-medium" data-copy="${c.val}">${c.icon} ${c.val}</button>`).join('');
-      $('contactChannelsBox').innerHTML = channels.map(c => `<div class="flex justify-between"><span>${c.label}: <strong>${c.val}</strong></span><button type="button" class="copy-chip text-bronze-700 font-bold" data-copy="${c.val}">Copy</button></div>`).join('');
+      $('contactChannelsBox').innerHTML = channels.map(c => `<div class="flex justify-between"><span>${c.label}: <strong>${c.val}</strong></span><button type="button" class="copy-chip text-bronze-700 font-bold" data-copy="${c.val}">${dict.copyBtn}</button></div>`).join('');
 
       const qrs = [
         s.lineQr && `<div class="p-2.5 rounded-xl bg-sand-50 border border-sand-200 text-center"><img src="${s.lineQr}" alt="LINE QR" class="w-28 h-28 object-contain mx-auto rounded" /><div class="text-[11px] font-bold text-emerald-700 mt-1">LINE QR</div></div>`,
@@ -1304,7 +1517,15 @@
     function getFilteredListings() {
       const f = state.filters, q = (state.search || '').trim().toLowerCase();
       return state.listings.filter(item => {
-        if (q && ![item.id, item.title?.th, item.title?.en, item.title?.zh, item.province, item.district, item.subdistrict, item.desc?.th].filter(Boolean).join(' ').toLowerCase().includes(q)) return false;
+        if (q) {
+          const hay = [
+            item.id, item.title?.th, item.title?.en, item.title?.zh,
+            item.province, locPlace(item.province, 'en'), locPlace(item.province, 'zh'),
+            item.district, locPlace(item.district, 'en'), locPlace(item.district, 'zh'),
+            item.subdistrict, item.desc?.th, item.desc?.en, item.desc?.zh
+          ].filter(Boolean).join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
         if (f.status !== 'all' && !(item.statuses || []).includes(f.status)) return false;
         if (f.type !== 'all' && item.type !== f.type) return false;
         if (f.province !== 'all' && item.province !== f.province) return false;
@@ -1340,8 +1561,8 @@
       const chips = [
         state.search && `"${state.search}"`,
         f.status !== 'all' && (f.status === 'rent' ? dict.statusRent : dict.statusSale),
-        f.province !== 'all' && f.province, f.district !== 'all' && f.district,
-        f.threePhase && '3-Phase',
+        f.province !== 'all' && locPlace(f.province), f.district !== 'all' && locPlace(f.district),
+        f.threePhase && dict.feat3Phase,
         ...f.zonings.map(z => dict.zoningLabels[z]), ...f.licenses.map(l => dict.licenseLabels[l])
       ].filter(Boolean);
 
@@ -1358,8 +1579,10 @@
         const imgs = item.images?.length ? item.images : [IMAGES.factoryBlue];
         const src = imgs[(state.cardPhotoIndex[item.id] || 0) % imgs.length];
         const saved = state.shortlist.includes(item.id);
-        const title = item.title[state.lang] || item.title.th;
-        const areaText = item.type === 'land' && item.landSizeText ? `${item.landSizeText} (${fmt(item.areaSqm)} m²)` : `${fmt(item.areaSqm)} m²`;
+        const title = getLocalizedListingText(item, 'title');
+        const areaText = item.type === 'land' && item.landSizeText
+          ? `${locUnitText(item.landSizeText)} (${fmt(item.areaSqm)} ${dict.perSqm})`
+          : `${fmt(item.areaSqm)} ${dict.perSqm}`;
         const availBadge = item.availability !== 'available' ? `<span class="px-2.5 py-0.5 rounded-full ${item.availability === 'reserved' ? 'bg-amber-500' : 'bg-espresso-900/90'} text-white text-[11px] font-bold">${dict.availLabels[item.availability]}</span>` : '';
 
         return `
@@ -1379,7 +1602,7 @@
             <div class="p-5 flex-1 flex flex-col cursor-pointer card-open-trigger" data-id="${item.id}">
               <h3 class="font-bold text-espresso-900 text-[15px] leading-snug line-clamp-2 group-hover:text-bronze-700">${title}</h3>
               <div class="mt-2.5 flex items-center justify-between gap-2 text-xs text-espresso-700/85">
-                <span class="truncate flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-bronze-600 shrink-0"></i><span class="truncate">${item.district}, ${item.province}</span></span>
+                <span class="truncate flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-bronze-600 shrink-0"></i><span class="truncate">${locPlace(item.district)}, ${locPlace(item.province)}</span></span>
                 <span class="shrink-0 font-semibold text-espresso-900">${areaText}</span>
               </div>
               <div class="mt-4 pt-3.5 border-t border-sand-200/80 flex items-end justify-between gap-2 mt-auto">
@@ -1395,28 +1618,56 @@
       }).join('');
 
       $('paginationBar').innerHTML = totalPages <= 1 ? '' :
-        `<button type="button" class="pg-btn px-3.5 py-1.5 rounded-full border border-sand-300 bg-white text-xs font-semibold text-espresso-700 disabled:opacity-40" data-page="${state.page - 1}" ${state.page === 1 ? 'disabled' : ''}>Prev</button>` +
+        `<button type="button" class="pg-btn px-3.5 py-1.5 rounded-full border border-sand-300 bg-white text-xs font-semibold text-espresso-700 disabled:opacity-40" data-page="${state.page - 1}" ${state.page === 1 ? 'disabled' : ''}>${dict.prevPage}</button>` +
         Array.from({ length: totalPages }, (_, i) => i + 1).map(p => `<button type="button" class="pg-btn w-9 h-9 rounded-full text-sm font-bold ${p === state.page ? 'bg-espresso-900 text-white' : 'bg-white border border-sand-300 text-espresso-800'}" data-page="${p}">${p}</button>`).join('') +
-        `<button type="button" class="pg-btn px-3.5 py-1.5 rounded-full border border-sand-300 bg-white text-xs font-semibold text-espresso-700 disabled:opacity-40" data-page="${state.page + 1}" ${state.page === totalPages ? 'disabled' : ''}>Next</button>`;
+        `<button type="button" class="pg-btn px-3.5 py-1.5 rounded-full border border-sand-300 bg-white text-xs font-semibold text-espresso-700 disabled:opacity-40" data-page="${state.page + 1}" ${state.page === totalPages ? 'disabled' : ''}>${dict.nextPage}</button>`;
 
       if (window.lucide) lucide.createIcons();
     }
 
+    function populateConsignDistricts() {
+      const prov = $('conProvince')?.value;
+      const dists = LOCATIONS[prov] || [];
+      if ($('conDistrict')) {
+        $('conDistrict').innerHTML = `<option value="">${t('chooseDistOpt')}</option>` +
+          dists.map(d => `<option value="${d}">${locPlace(d)}</option>`).join('');
+      }
+    }
+
     function renderDrawerOptions() {
       const dict = I18N[state.lang];
-      $('fProvince').innerHTML = `<option value="all">${dict.allOpt}</option>` + Object.keys(LOCATIONS).map(p => `<option value="${p}" ${state.filters.province === p ? 'selected' : ''}>${p}</option>`).join('');
+      $('fProvince').innerHTML = `<option value="all">${dict.allOpt}</option>` + Object.keys(LOCATIONS).map(p => `<option value="${p}" ${state.filters.province === p ? 'selected' : ''}>${locPlace(p)}</option>`).join('');
       renderDrawerDistricts();
       $('fTruck').innerHTML = Object.entries(dict.truckLabels).map(([k, v]) => `<option value="${k}" ${state.filters.truckSize === k ? 'selected' : ''}>${v}</option>`).join('');
-      $('drawerZoning').innerHTML = Object.entries(dict.zoningLabels).map(([k, v]) => `<label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border ${state.filters.zonings.includes(k) ? 'bg-espresso-900 text-white border-espresso-900' : 'bg-sand-50 text-espresso-800 border-sand-300'} text-xs font-medium cursor-pointer"><input type="checkbox" class="dz-cb w-3.5 h-3.5" value="${k}" ${state.filters.zonings.includes(k) ? 'checked' : ''} /><span>${v}</span></label>`).join('');
+      $('drawerZoning').innerHTML = Object.entries(dict.zoningLabels).filter(([k]) => k !== 'unknown').map(([k, v]) => `<label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border ${state.filters.zonings.includes(k) ? 'bg-espresso-900 text-white border-espresso-900' : 'bg-sand-50 text-espresso-800 border-sand-300'} text-xs font-medium cursor-pointer"><input type="checkbox" class="dz-cb w-3.5 h-3.5" value="${k}" ${state.filters.zonings.includes(k) ? 'checked' : ''} /><span>${v}</span></label>`).join('');
       $('drawerLicenses').innerHTML = Object.entries(dict.licenseLabels).map(([k, v]) => `<label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border ${state.filters.licenses.includes(k) ? 'bg-espresso-900 text-white border-espresso-900' : 'bg-sand-50 text-espresso-800 border-sand-300'} text-xs font-medium cursor-pointer"><input type="checkbox" class="dl-cb w-3.5 h-3.5" value="${k}" ${state.filters.licenses.includes(k) ? 'checked' : ''} /><span>${v}</span></label>`).join('');
+
+      // Consignment modal selects
+      const prevConProv = $('conProvince')?.value || '';
+      if ($('conProvince')) {
+        $('conProvince').innerHTML = `<option value="">${dict.chooseProvOpt}</option>` + Object.keys(LOCATIONS).map(p => `<option value="${p}" ${prevConProv === p ? 'selected' : ''}>${locPlace(p)}</option>`).join('');
+        populateConsignDistricts();
+      }
+      if ($('conZoning')) {
+        $('conZoning').innerHTML = Object.entries(dict.zoningLabels).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+      }
+
+      // Admin Editor selects
       $('edProvince').innerHTML = Object.keys(LOCATIONS).map(p => `<option value="${p}">${p}</option>`).join('');
-      $('edTruck').innerHTML = Object.entries(dict.truckLabels).filter(([k]) => k !== 'all').map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+      $('edTruck').innerHTML = Object.entries(I18N.th.truckLabels).filter(([k]) => k !== 'all').map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+      updateEditorDistrictDatalist();
+    }
+
+    function updateEditorDistrictDatalist() {
+      const prov = $('edProvince')?.value;
+      const dists = LOCATIONS[prov] || [];
+      if ($('edDistrictList')) $('edDistrictList').innerHTML = dists.map(d => `<option value="${d}"></option>`).join('');
     }
 
     function renderDrawerDistricts() {
       const prov = $('fProvince').value;
       const dists = prov !== 'all' && LOCATIONS[prov] ? LOCATIONS[prov] : Object.values(LOCATIONS).flat();
-      $('fDistrict').innerHTML = `<option value="all">${t('allOpt')}</option>` + dists.map(d => `<option value="${d}" ${state.filters.district === d ? 'selected' : ''}>${d}</option>`).join('');
+      $('fDistrict').innerHTML = `<option value="all">${t('allOpt')}</option>` + dists.map(d => `<option value="${d}" ${state.filters.district === d ? 'selected' : ''}>${locPlace(d)}</option>`).join('');
     }
 
     function openDetailModal(id) {
@@ -1425,31 +1676,34 @@
       state.activeDetailId = id;
       const dict = I18N[state.lang], imgs = item.images?.length ? item.images : [IMAGES.factoryBlue];
       $('dmCode').textContent = `# ${item.id}`;
-      $('dmTitle').textContent = item.title[state.lang] || item.title.th;
+      $('dmTitle').textContent = getLocalizedListingText(item, 'title');
       $('dmMainImg').src = imgs[0];
-      $('dmLocation').textContent = `${item.subdistrict}, ${item.district}, ${item.province}`;
+      $('dmLocation').textContent = [locPlace(item.subdistrict), locPlace(item.district), locPlace(item.province)].filter(Boolean).join(', ');
       $('dmZoneMapLink').href = item.publicMapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.district + ' ' + item.province + ' Thailand')}`;
-      $('dmArea').textContent = `${fmt(item.areaSqm)} m² (${item.landSizeText || '-'})`;
-      $('dmDescription').textContent = item.desc[state.lang] || item.desc.th;
+      $('dmArea').textContent = `${fmt(item.areaSqm)} ${dict.perSqm} (${locUnitText(item.landSizeText || '-')})`;
+      $('dmDescription').textContent = getLocalizedListingText(item, 'desc');
       $('dmBadges').innerHTML = item.statuses.map(s => `<span class="px-2.5 py-1 rounded-full ${s === 'rent' ? 'bg-espresso-900' : 'bg-bronze-600'} text-white text-xs font-bold">${s === 'rent' ? dict.statusRent : dict.statusSale}</span>`).join('') + `<span class="px-2.5 py-1 rounded-full bg-white/95 text-espresso-900 text-xs font-bold">${dict.zoningLabels[item.zoning] || item.zoning}</span>`;
       $('dmThumbs').innerHTML = imgs.map((src, i) => `<button type="button" class="dm-thumb w-20 h-14 rounded-xl overflow-hidden border-2 ${i === 0 ? 'border-bronze-600' : 'border-transparent'} shrink-0" data-src="${src}"><img src="${src}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';" class="w-full h-full object-cover" /></button>`).join('');
       $('dmPrices').innerHTML = (item.rentPrice ? `<div class="text-lg font-bold text-bronze-700">${dict.rentPrefix} ฿${fmt(item.rentPrice)} <span class="text-xs font-normal text-espresso-700">${dict.perMonth}</span></div>` : '') + (item.salePrice ? `<div class="text-base font-bold text-espresso-900">${dict.salePrefix} ฿${fmt(item.salePrice)}</div>` : '');
       $('dmSpecsGrid').innerHTML = [
-        [dict.fZoningLabel, dict.zoningLabels[item.zoning] || '-'], [dict.fFloorLoadLabel, item.floorLoad ? `${item.floorLoad} t/m²` : '-'],
-        ['Clear Height', item.clearHeight || '-'], ['Electricity', item.threePhase ? '3-Phase + Transformer' : 'Standard'],
-        [dict.fTruckLabel, dict.truckLabels[item.truckSize] || '-'], [dict.fLicensesLabel, (item.licenses || []).map(l => dict.licenseLabels[l] || l).join(', ') || '-']
+        [dict.fZoningLabel, dict.zoningLabels[item.zoning] || '-'],
+        [dict.fFloorLoadLabel, item.floorLoad ? `${item.floorLoad} t/${dict.perSqm}` : '-'],
+        [dict.specHeight, locUnitText(item.clearHeight || '-')],
+        [dict.specPower, item.threePhase ? dict.power3Phase : dict.powerStd],
+        [dict.fTruckLabel, dict.truckLabels[item.truckSize] || '-'],
+        [dict.fLicensesLabel, (item.licenses || []).map(l => dict.licenseLabels[l] || l).join(', ') || '-']
       ].map(([k, v]) => `<div class="p-3 rounded-xl bg-sand-50 border border-sand-200"><div class="text-[11px] text-espresso-700/75">${k}</div><div class="font-semibold text-espresso-900 mt-0.5">${v}</div></div>`).join('');
 
-      // Calculator
+      // Localized Cost Calculator
       let calcHtml = '';
       if (item.rentPrice) {
-        calcHtml += `<div class="p-3.5 rounded-xl bg-white border border-sand-200 space-y-3"><div class="flex justify-between"><span class="font-bold text-espresso-900 text-xs">${dict.statusRent} • ฿${fmt(item.rentPrice)} ${dict.perMonth}</span><span class="text-xs font-bold text-bronze-700">฿${fmt(Math.round(item.rentPrice / Math.max(1, item.areaSqm)))} / ${dict.perSqm}</span></div><div class="grid grid-cols-2 gap-3 text-xs"><div><label class="block text-espresso-700 mb-1">เงินประกัน (เดือน)</label><input type="number" id="calcDepositMo" value="3" min="0" max="12" class="w-full px-2.5 py-1.5 rounded-lg border border-sand-300" /></div><div><label class="block text-espresso-700 mb-1">ล่วงหน้า (เดือน)</label><input type="number" id="calcAdvanceMo" value="1" min="0" max="6" class="w-full px-2.5 py-1.5 rounded-lg border border-sand-300" /></div></div><div class="pt-2 border-t border-sand-100 flex justify-between"><span>เงินก้อนแรกเข้า:</span><strong id="calcMoveInTotal" class="text-bronze-700 text-base">฿${fmt(item.rentPrice * 4)}</strong></div></div>`;
+        calcHtml += `<div class="p-3.5 rounded-xl bg-white border border-sand-200 space-y-3"><div class="flex justify-between"><span class="font-bold text-espresso-900 text-xs">${dict.statusRent} • ฿${fmt(item.rentPrice)} ${dict.perMonth}</span><span class="text-xs font-bold text-bronze-700">฿${fmt(Math.round(item.rentPrice / Math.max(1, item.areaSqm)))} / ${dict.perSqm}</span></div><div class="grid grid-cols-2 gap-3 text-xs"><div><label class="block text-espresso-700 mb-1">${dict.calcDeposit}</label><input type="number" id="calcDepositMo" value="3" min="0" max="12" class="w-full px-2.5 py-1.5 rounded-lg border border-sand-300" /></div><div><label class="block text-espresso-700 mb-1">${dict.calcAdvance}</label><input type="number" id="calcAdvanceMo" value="1" min="0" max="6" class="w-full px-2.5 py-1.5 rounded-lg border border-sand-300" /></div></div><div class="pt-2 border-t border-sand-100 flex justify-between"><span>${dict.calcMoveIn}</span><strong id="calcMoveInTotal" class="text-bronze-700 text-base">฿${fmt(item.rentPrice * 4)}</strong></div></div>`;
       }
       if (item.salePrice) {
         const perSqm = Math.round(item.salePrice / Math.max(1, item.areaSqm));
-        calcHtml += `<div class="p-3.5 rounded-xl bg-white border border-sand-200 space-y-2"><div class="font-bold text-espresso-900 text-xs">${dict.statusSale} • ฿${fmt(item.salePrice)}</div><div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"><div class="p-2 rounded-lg bg-sand-50"><div>ต่อ ตร.ม.</div><div class="font-bold">฿${fmt(perSqm)}</div></div><div class="p-2 rounded-lg bg-sand-50"><div>ต่อ ตร.ว.</div><div class="font-bold">฿${fmt(perSqm * 4)}</div></div><div class="p-2 rounded-lg bg-sand-50"><div>ต่อ ไร่</div><div class="font-bold text-bronze-700">฿${((perSqm * 1600) / 1e6).toFixed(2)} ลบ.</div></div><div class="p-2 rounded-lg bg-sand-50"><div>ค่าโอน (2%)</div><div class="font-bold">฿${fmt(Math.round(item.salePrice * 0.02))}</div></div></div></div>`;
+        calcHtml += `<div class="p-3.5 rounded-xl bg-white border border-sand-200 space-y-2"><div class="font-bold text-espresso-900 text-xs">${dict.statusSale} • ฿${fmt(item.salePrice)}</div><div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"><div class="p-2 rounded-lg bg-sand-50"><div>${dict.calcPerSqm}</div><div class="font-bold">฿${fmt(perSqm)}</div></div><div class="p-2 rounded-lg bg-sand-50"><div>${dict.calcPerSqWah}</div><div class="font-bold">฿${fmt(perSqm * 4)}</div></div><div class="p-2 rounded-lg bg-sand-50"><div>${dict.calcPerRai}</div><div class="font-bold text-bronze-700">฿${((perSqm * 1600) / 1e6).toFixed(2)} ${dict.calcMillion}</div></div><div class="p-2 rounded-lg bg-sand-50"><div>${dict.calcTransfer}</div><div class="font-bold">฿${fmt(Math.round(item.salePrice * 0.02))}</div></div></div></div>`;
       }
-      $('dmCalculatorBody').innerHTML = calcHtml || '<div class="text-xs text-espresso-700">ติดต่อสอบถามราคาโดยตรง</div>';
+      $('dmCalculatorBody').innerHTML = calcHtml || `<div class="text-xs text-espresso-700">${dict.calcContactPrice}</div>`;
       const recalc = () => { $('calcMoveInTotal').textContent = `฿${fmt(item.rentPrice * ((Number($('calcDepositMo').value) || 0) + (Number($('calcAdvanceMo').value) || 0)))}`; };
       $('calcDepositMo')?.addEventListener('input', recalc);
       $('calcAdvanceMo')?.addEventListener('input', recalc);
@@ -1461,14 +1715,17 @@
 
     function buildFactSheetHTML(item) {
       const dict = I18N[state.lang], s = state.settings, imgs = item.images?.length ? item.images : [IMAGES.factoryBlue];
+      const title = getLocalizedListingText(item, 'title');
+      const desc = getLocalizedListingText(item, 'desc');
+      const locStr = [locPlace(item.subdistrict), locPlace(item.district), locPlace(item.province)].filter(Boolean).join(', ');
       return `
         <div style="background:${s.darkColor};color:#FCFBF8;padding:24px 28px;display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid ${s.accentColor};">
-          <div><div style="font-size:20px;font-weight:800;">${s.brandName}</div><div style="font-size:11px;color:#DFD2BE;">PROPERTY FACT SHEET</div></div>
+          <div><div style="font-size:20px;font-weight:800;">${s.brandName}</div><div style="font-size:11px;color:#DFD2BE;">${dict.factSheetModalTitle}</div></div>
           <div style="background:rgba(180,126,72,0.25);border:1px solid #CCA070;padding:4px 12px;border-radius:8px;font-size:13px;font-weight:700;"># ${item.id}</div>
         </div>
         <div style="padding:24px 28px;color:#231F1D;">
-          <h1 style="font-size:18px;font-weight:700;margin:0 0 6px 0;">${item.title[state.lang] || item.title.th}</h1>
-          <div style="font-size:13px;color:#4E4640;margin-bottom:16px;">📍 ${item.subdistrict}, ${item.district}, ${item.province} | <strong>${dict.zoningLabels[item.zoning] || item.zoning}</strong></div>
+          <h1 style="font-size:18px;font-weight:700;margin:0 0 6px 0;">${title}</h1>
+          <div style="font-size:13px;color:#4E4640;margin-bottom:16px;">📍 ${locStr} | <strong>${dict.zoningLabels[item.zoning] || item.zoning}</strong></div>
           <div style="display:grid;grid-template-columns:${imgs.length > 1 ? '2fr 1fr' : '1fr'};gap:10px;margin-bottom:18px;">
             <img src="${imgs[0]}" style="width:100%;height:230px;object-fit:cover;border-radius:12px;" />
             ${imgs.length > 1 ? `<img src="${imgs[1]}" style="width:100%;height:230px;object-fit:cover;border-radius:12px;" />` : ''}
@@ -1476,9 +1733,9 @@
           <div style="background:#FAF6F0;border:1px solid #DFD2BE;border-radius:12px;padding:14px 18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-bottom:18px;">
             ${item.rentPrice ? `<div><div style="font-size:11px;color:#7C522B;font-weight:700;">${dict.fRentLabel}</div><div style="font-size:19px;font-weight:800;">฿${fmt(item.rentPrice)} ${dict.perMonth}</div></div>` : ''}
             ${item.salePrice ? `<div><div style="font-size:11px;color:#7C522B;font-weight:700;">${dict.fSaleLabel}</div><div style="font-size:19px;font-weight:800;">฿${fmt(item.salePrice)}</div></div>` : ''}
-            <div><div style="font-size:11px;color:#7C522B;font-weight:700;">${dict.fAreaLabel}</div><div style="font-size:18px;font-weight:800;">${fmt(item.areaSqm)} m² (${item.landSizeText || '-'})</div></div>
+            <div><div style="font-size:11px;color:#7C522B;font-weight:700;">${dict.fAreaLabel}</div><div style="font-size:18px;font-weight:800;">${fmt(item.areaSqm)} ${dict.perSqm} (${locUnitText(item.landSizeText || '-')})</div></div>
           </div>
-          <p style="font-size:12.5px;color:#4E4640;line-height:1.6;margin:0 0 18px 0;">${item.desc[state.lang] || item.desc.th}</p>
+          <p style="font-size:12.5px;color:#4E4640;line-height:1.6;margin:0 0 18px 0;">${desc}</p>
           <div style="background:#231F1D;color:#FCFBF8;border-radius:10px;padding:14px 18px;font-size:12px;"><strong style="color:#CCA070;">${s.brandName}</strong> • Email: ${s.email} | WeChat: ${s.wechat} ${s.phone ? '| Tel: ' + s.phone : ''}</div>
         </div>
       `;
@@ -1496,7 +1753,7 @@
           <td class="px-4 py-3 text-xs"><div>${item.district}, ${item.province}</div><div class="font-semibold">${fmt(item.areaSqm)} m²</div></td>
           <td class="px-4 py-3 text-xs">${item.rentPrice ? `<div class="font-bold text-bronze-700">เช่า ฿${fmt(item.rentPrice)}</div>` : ''}${item.salePrice ? `<div class="font-bold">ขาย ฿${fmt(item.salePrice)}</div>` : ''}</td>
           <td class="px-4 py-3"><select class="adm-avail-sel px-2.5 py-1 rounded-lg border border-sand-300 text-xs font-semibold bg-white" data-id="${item.id}"><option value="available" ${item.availability === 'available' ? 'selected' : ''}>🟢 ว่าง</option><option value="reserved" ${item.availability === 'reserved' ? 'selected' : ''}>🟡 ติดจอง</option><option value="closed" ${item.availability === 'closed' ? 'selected' : ''}>⚫ ปิดดีลแล้ว</option></select></td>
-          <td class="px-4 py-3 text-right"><div class="inline-flex gap-1.5"><button type="button" class="adm-caption-btn px-2.5 py-1.5 rounded-lg bg-bronze-50 text-bronze-700 text-xs font-semibold" data-id="${item.id}">แคปชัน</button><button type="button" class="adm-edit-btn px-2.5 py-1.5 rounded-lg bg-sand-100 text-espresso-900 text-xs font-semibold" data-id="${item.id}">แก้ไข</button><button type="button" class="adm-del-btn px-2.5 py-1.5 rounded-lg bg-red-50 text-red-700 text-xs font-semibold" data-id="${item.id}">ลบ</button></div></td>
+          <td class="px-4 py-3 text-right"><div class="inline-flex gap-1.5"><button type="button" class="adm-link-btn px-2.5 py-1.5 rounded-lg bg-sand-100 hover:bg-sand-200 text-espresso-900 text-xs font-semibold" data-id="${item.id}">ลิงก์</button><button type="button" class="adm-caption-btn px-2.5 py-1.5 rounded-lg bg-bronze-50 text-bronze-700 text-xs font-semibold" data-id="${item.id}">แคปชัน</button><button type="button" class="adm-edit-btn px-2.5 py-1.5 rounded-lg bg-sand-100 text-espresso-900 text-xs font-semibold" data-id="${item.id}">แก้ไข</button><button type="button" class="adm-del-btn px-2.5 py-1.5 rounded-lg bg-red-50 text-red-700 text-xs font-semibold" data-id="${item.id}">ลบ</button></div></td>
         </tr>
       `).join('');
 
@@ -1505,8 +1762,9 @@
         <div class="bg-white rounded-2xl border border-sand-200 p-4 space-y-2 text-sm shadow-sm">
           <div class="flex justify-between"><span class="px-2.5 py-0.5 rounded-full bg-bronze-100 text-bronze-700 text-xs font-bold">${c.dealLabel} • ${c.typeLabel}</span><span class="text-[11px] text-espresso-700/60">${c.date}</span></div>
           <div class="font-bold">📍 ${c.location} | 📐 ${c.area} | 💰 ${c.price}</div>
+          ${c.highlight ? `<div class="text-xs text-espresso-700/80">${c.highlight}</div>` : ''}
           <div class="text-xs text-espresso-700">เจ้าของ: <strong>${c.ownerName}</strong> (${c.ownerContact})</div>
-          <div class="flex justify-end gap-2 pt-1"><button type="button" class="adm-lead-del px-3 py-1.5 rounded-lg bg-red-50 text-red-700 text-xs font-semibold" data-list="consignments" data-idx="${idx}">ลบ</button><button type="button" class="adm-con-publish px-3.5 py-1.5 rounded-lg bg-espresso-900 text-white text-xs font-semibold" data-idx="${idx}">นำขึ้นหน้าเว็บ</button></div>
+          <div class="flex justify-end gap-2 pt-1"><button type="button" class="adm-lead-del px-3 py-1.5 rounded-lg bg-red-50 text-red-700 text-xs font-semibold" data-list="consignments" data-idx="${idx}">ลบ</button><button type="button" class="adm-con-publish px-3.5 py-1.5 rounded-lg bg-espresso-900 text-white text-xs font-semibold" data-idx="${idx}">นำขึ้นหน้าเว็บ (ก๊อปอัตโนมัติ)</button></div>
         </div>
       `).join('');
 
@@ -1514,6 +1772,7 @@
         <div class="bg-white rounded-2xl border border-sand-200 p-4 space-y-2 text-sm shadow-sm">
           <div class="flex justify-between"><span class="px-2.5 py-0.5 rounded-full bg-bronze-100 text-bronze-700 text-xs font-bold">${r.purpose} • ${r.type}</span><button type="button" class="adm-lead-del px-2 py-0.5 rounded bg-red-50 text-red-600 text-[11px] font-semibold" data-list="requests" data-idx="${idx}">ลบ</button></div>
           <div class="font-bold">${r.name} (${r.contact})</div><div class="text-xs">📍 ${r.zone} | 📐 ${r.area} | 💰 ${r.budget || '-'}</div>
+          ${r.note ? `<div class="text-xs text-espresso-700/80 bg-sand-50 p-2 rounded-lg">${r.note}</div>` : ''}
         </div>
       `).join('');
 
@@ -1565,9 +1824,12 @@
       $('edCode').value = item ? item.id : `FH-${Math.floor(1000 + Math.random() * 9000)}`;
       $('edType').value = item?.type || 'warehouse'; $('edAvail').value = item?.availability || 'available';
       $('edTitleTh').value = item?.title?.th || ''; $('edDescTh').value = item?.desc?.th || '';
-      $('edTitleEn').value = item?.title?.en || ''; $('edDescEn').value = item?.desc?.en || '';
-      $('edTitleZh').value = item?.title?.zh || ''; $('edDescZh').value = item?.desc?.zh || '';
+      $('edTitleEn').value = (item?.title?.en && !hasThai(item.title.en)) ? item.title.en : '';
+      $('edDescEn').value = (item?.desc?.en && !hasThai(item.desc.en)) ? item.desc.en : '';
+      $('edTitleZh').value = (item?.title?.zh && !hasThai(item.title.zh)) ? item.title.zh : '';
+      $('edDescZh').value = (item?.desc?.zh && !hasThai(item.desc.zh)) ? item.desc.zh : '';
       $('edProvince').value = item?.province || Object.keys(LOCATIONS)[0];
+      updateEditorDistrictDatalist();
       $('edDistrict').value = item?.district || ''; $('edSubdistrict').value = item?.subdistrict || '';
       $('edArea').value = item?.areaSqm || ''; $('edLandSize').value = item?.landSizeText || '';
       $('edFloorLoad').value = item?.floorLoad ?? 3; $('edHeight').value = item?.clearHeight || '';
@@ -1585,6 +1847,7 @@
       state.editorImages = item?.images ? [...item.images] : [];
       renderEditorPhotoGrid();
       $('adminEditorModal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
     }
 
     function applyLanguage(lang) {
@@ -1592,9 +1855,10 @@
       const dict = I18N[lang];
       document.documentElement.lang = lang;
       $('langFlag').textContent = dict.flag; $('langCode').textContent = dict.code;
-      $('heroSearchInput').placeholder = dict.heroPlaceholder;
       document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (typeof dict[k] === 'string') el.textContent = dict[k]; });
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => { const k = el.dataset.i18nPh; if (typeof dict[k] === 'string') el.placeholder = dict[k]; });
       renderBrandUI(); renderDrawerOptions(); renderPublicApp();
+      if (!$('detailModal').classList.contains('hidden') && state.activeDetailId) openDetailModal(state.activeDetailId);
     }
 
     function resetAllFilters() {
@@ -1606,10 +1870,10 @@
     }
 
     // =========================================================================
-    // 5. EVENTS & INITIALIZATION
+    // 6. EVENTS & INITIALIZATION
     // =========================================================================
     function initEvents() {
-      // Language
+      // Language Switcher
       $('langBtn').addEventListener('click', (e) => { e.stopPropagation(); $('langMenu').classList.toggle('hidden'); });
       document.querySelectorAll('.lang-opt').forEach(b => b.addEventListener('click', () => { applyLanguage(b.dataset.lang); $('langMenu').classList.add('hidden'); }));
       document.addEventListener('click', (e) => { if (!$('langDropdownWrap').contains(e.target)) $('langMenu').classList.add('hidden'); });
@@ -1638,12 +1902,14 @@
       bindModal('filterDrawerBackdrop', 'closeFilterDrawer', ['openFilterDrawerHero', 'openFilterDrawerBar']);
       bindModal('shortlistDrawerBackdrop', 'closeShortlistDrawer', ['openShortlistBtn'], () => {
         const items = state.shortlist.map(id => state.listings.find(x => x.id === id)).filter(Boolean);
-        $('shortlistItemsBody').innerHTML = !items.length ? `<div class="text-center py-12 text-sm text-espresso-700/70">ยังไม่มีรายการที่บันทึกไว้</div>` : items.map(i => `<div class="flex gap-3 p-3 rounded-2xl bg-sand-50 border items-center"><img src="${i.images?.[0] || IMAGES.factoryBlue}" class="w-16 h-14 rounded-xl object-cover shrink-0" /><div class="min-w-0 flex-1"><div class="text-[11px] font-bold text-bronze-700"># ${i.id}</div><div class="text-xs font-bold truncate">${i.title[state.lang] || i.title.th}</div></div><button type="button" class="sl-remove p-1.5 text-red-600" data-id="${i.id}"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div>`).join('');
+        $('shortlistItemsBody').innerHTML = !items.length
+          ? `<div class="text-center py-12 text-sm text-espresso-700/70 whitespace-pre-line">${t('shortlistEmpty')}</div>`
+          : items.map(i => `<div class="flex gap-3 p-3 rounded-2xl bg-sand-50 border items-center"><img src="${i.images?.[0] || IMAGES.factoryBlue}" class="w-16 h-14 rounded-xl object-cover shrink-0" /><div class="min-w-0 flex-1"><div class="text-[11px] font-bold text-bronze-700"># ${i.id}</div><div class="text-xs font-bold truncate">${getLocalizedListingText(i, 'title')}</div></div><button type="button" class="sl-remove p-1.5 text-red-600" data-id="${i.id}"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div>`).join('');
         if (window.lucide) lucide.createIcons();
       });
       bindModal('detailModal', 'closeDetailModal');
       bindModal('factSheetModal', 'closeFactSheetModal');
-      bindModal('consignModal', 'closeConsignModal', ['openConsignModalNav', 'openConsignModalMobile', 'openConsignBannerBtn'], () => { state.consignPhotos = []; $('conPhotoPreviews').innerHTML = ''; });
+      bindModal('consignModal', 'closeConsignModal', ['openConsignModalNav', 'openConsignModalMobile', 'openConsignBannerBtn'], () => { state.consignPhotos = []; $('conPhotoPreviews').innerHTML = ''; populateConsignDistricts(); });
       bindModal('requestModal', 'closeRequestModal', ['openRequestModalNav', 'openRequestFromFooter', 'emptyRequestBtn']);
       bindModal('contactModal', 'closeContactModal', ['floatingContactBtn', 'openContactFromFooter']);
       bindModal('servicesFaqModal', 'closeServicesFaqModal', ['openServicesFaqNav'], () => {
@@ -1666,9 +1932,7 @@
               { q: 'บริษัทต่างชาติสามารถซื้อที่ดินหรือโรงงานในไทยได้หรือไม่?', a: 'สามารถถือครองกรรมสิทธิ์ได้หากตั้งอยู่ในนิคมอุตสาหกรรม (กนอ.) หรือได้รับบัตรส่งเสริมการลงทุนจาก BOI รวมถึงทางเลือกการเช่าระยะยาว 30 ปี' },
               { q: 'ลูกค้าที่ฝากหาทรัพย์ต้องเสียค่าบริการนายหน้าไหม?', a: 'ไม่มีค่าใช้จ่ายใดๆ สำหรับผู้เช่าหรือผู้ซื้อครับ ทีมงานช่วยคัดทรัพย์ พาดูหน้างาน และช่วยเจรจาเงื่อนไขให้ฟรีตลอดกระบวนการ' }
             ],
-            ctaText: 'ยังไม่แน่ใจเรื่องผังเมืองหรือสเปกที่เหมาะกับธุรกิจ?',
-            btnReq: 'ฝากหาทรัพย์ตามสเปก',
-            btnCon: 'ปรึกษาทีมขายฟรี'
+            ctaText: 'ยังไม่แน่ใจเรื่องผังเมืองหรือสเปกที่เหมาะกับธุรกิจ?', btnReq: 'ฝากหาทรัพย์ตามสเปก', btnCon: 'ปรึกษาทีมขายฟรี'
           },
           en: {
             sTitle: 'Our Services (Industrial Brokerage & Advisory)',
@@ -1688,9 +1952,7 @@
               { q: 'Can foreign companies own industrial land or factories in Thailand?', a: 'Yes, through BOI promotion or inside IEAT Industrial Estates. Long-term leases (up to 30 years) are also available.' },
               { q: 'Is there any agency fee for tenants or buyers?', a: 'Zero cost for tenants and buyers. Our sourcing, site tours, and negotiation support are completely free.' }
             ],
-            ctaText: 'Need help checking zoning or finding the right spec?',
-            btnReq: 'Submit Property Request',
-            btnCon: 'Consult Our Team'
+            ctaText: 'Need help checking zoning or finding the right spec?', btnReq: 'Submit Property Request', btnCon: 'Consult Our Team'
           },
           zh: {
             sTitle: '我们的核心服务 (泰国工业地产顾问)',
@@ -1710,59 +1972,15 @@
               { q: '外资企业可以在泰国购买工业用地或厂房吗？', a: '可以。通过申请 BOI 投资促进优惠或在工业园区 (IEAT) 内均可合法持有土地永久产权，亦可选择 30 年长期租赁。' },
               { q: '委托选址需要支付中介费吗？', a: '对租客和买家完全免费，全程不收取任何选址、带看或咨询费用。' }
             ],
-            ctaText: '不确定您的行业适合哪种色块或园区？',
-            btnReq: '提交选址需求',
-            btnCon: '免费咨询顾问'
+            ctaText: '不确定您的行业适合哪种色块或园区？', btnReq: '提交选址需求', btnCon: '免费咨询顾问'
           }
         }[state.lang];
 
         $('servicesFaqBody').innerHTML = `
-          <div>
-            <h4 class="font-bold text-espresso-900 text-base mb-3">${data.sTitle}</h4>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              ${data.services.map(s => `
-                <div class="p-4 rounded-2xl bg-sand-50 border border-sand-200 flex items-start gap-3">
-                  <div class="w-9 h-9 rounded-xl bg-bronze-100 text-bronze-700 flex items-center justify-center shrink-0">
-                    <i data-lucide="${s.icon}" class="w-4 h-4"></i>
-                  </div>
-                  <div>
-                    <div class="font-bold text-espresso-900 text-sm">${s.t}</div>
-                    <p class="text-xs text-espresso-700/85 mt-1 leading-relaxed">${s.d}</p>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-
-          <div class="pt-4 border-t border-sand-200">
-            <h4 class="font-bold text-espresso-900 text-sm mb-3">${data.pTitle}</h4>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              ${data.steps.map(st => `<div class="p-2.5 rounded-xl bg-bronze-50 border border-bronze-400/30 text-center text-xs font-bold text-bronze-700">${st}</div>`).join('')}
-            </div>
-          </div>
-
-          <div class="pt-4 border-t border-sand-200">
-            <h4 class="font-bold text-espresso-900 text-base mb-3">${data.fTitle}</h4>
-            <div class="space-y-2">
-              ${data.faqs.map(f => `
-                <details class="group p-3.5 rounded-2xl bg-sand-50 border border-sand-200">
-                  <summary class="font-bold text-espresso-900 text-xs sm:text-sm cursor-pointer list-none flex items-center justify-between gap-2">
-                    <span>${f.q}</span>
-                    <span class="text-bronze-600 text-base font-bold group-open:rotate-45 transition-transform shrink-0">+</span>
-                  </summary>
-                  <p class="mt-2 pt-2 border-t border-sand-200/70 text-xs text-espresso-700 leading-relaxed">${f.a}</p>
-                </details>
-              `).join('')}
-            </div>
-          </div>
-
-          <div class="p-4 rounded-2xl bg-espresso-900 text-white flex flex-col sm:flex-row items-center justify-between gap-3">
-            <div class="text-xs sm:text-sm font-medium text-sand-100 text-center sm:text-left">${data.ctaText}</div>
-            <div class="flex items-center gap-2 shrink-0">
-              <button type="button" id="sfOpenReqBtn" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold transition-colors">${data.btnReq}</button>
-              <button type="button" id="sfOpenConBtn" class="px-4 py-2 rounded-xl bg-bronze-600 hover:bg-bronze-500 text-xs font-semibold transition-colors">${data.btnCon}</button>
-            </div>
-          </div>
+          <div><h4 class="font-bold text-espresso-900 text-base mb-3">${data.sTitle}</h4><div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${data.services.map(s => `<div class="p-4 rounded-2xl bg-sand-50 border border-sand-200 flex items-start gap-3"><div class="w-9 h-9 rounded-xl bg-bronze-100 text-bronze-700 flex items-center justify-center shrink-0"><i data-lucide="${s.icon}" class="w-4 h-4"></i></div><div><div class="font-bold text-espresso-900 text-sm">${s.t}</div><p class="text-xs text-espresso-700/85 mt-1 leading-relaxed">${s.d}</p></div></div>`).join('')}</div></div>
+          <div class="pt-4 border-t border-sand-200"><h4 class="font-bold text-espresso-900 text-sm mb-3">${data.pTitle}</h4><div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${data.steps.map(st => `<div class="p-2.5 rounded-xl bg-bronze-50 border border-bronze-400/30 text-center text-xs font-bold text-bronze-700">${st}</div>`).join('')}</div></div>
+          <div class="pt-4 border-t border-sand-200"><h4 class="font-bold text-espresso-900 text-base mb-3">${data.fTitle}</h4><div class="space-y-2">${data.faqs.map(f => `<details class="group p-3.5 rounded-2xl bg-sand-50 border border-sand-200"><summary class="font-bold text-espresso-900 text-xs sm:text-sm cursor-pointer list-none flex items-center justify-between gap-2"><span>${f.q}</span><span class="text-bronze-600 text-base font-bold group-open:rotate-45 transition-transform shrink-0">+</span></summary><p class="mt-2 pt-2 border-t border-sand-200/70 text-xs text-espresso-700 leading-relaxed">${f.a}</p></details>`).join('')}</div></div>
+          <div class="p-4 rounded-2xl bg-espresso-900 text-white flex flex-col sm:flex-row items-center justify-between gap-3"><div class="text-xs sm:text-sm font-medium text-sand-100 text-center sm:text-left">${data.ctaText}</div><div class="flex items-center gap-2 shrink-0"><button type="button" id="sfOpenReqBtn" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold">${data.btnReq}</button><button type="button" id="sfOpenConBtn" class="px-4 py-2 rounded-xl bg-bronze-600 hover:bg-bronze-500 text-xs font-semibold">${data.btnCon}</button></div></div>
         `;
         $('sfOpenReqBtn')?.addEventListener('click', () => { $('servicesFaqModal').classList.add('hidden'); $('requestModal').classList.remove('hidden'); });
         $('sfOpenConBtn')?.addEventListener('click', () => { $('servicesFaqModal').classList.add('hidden'); $('contactModal').classList.remove('hidden'); });
@@ -1772,8 +1990,10 @@
       bindModal('adminEditorModal', 'closeEditorModal');
       $('cancelEditorBtn').addEventListener('click', () => $('adminEditorModal').classList.add('hidden'));
 
-      // Filter Apply & Reset
+      // Dropdowns & Filter Apply/Reset
       $('fProvince').addEventListener('change', renderDrawerDistricts);
+      $('conProvince').addEventListener('change', populateConsignDistricts);
+      $('edProvince').addEventListener('change', updateEditorDistrictDatalist);
       $('applyFiltersBtn').addEventListener('click', () => {
         Object.assign(state.filters, {
           province: $('fProvince').value, district: $('fDistrict').value, areaMin: $('fAreaMin').value, areaMax: $('fAreaMax').value,
@@ -1808,6 +2028,9 @@
         $('dmShortlistText').textContent = state.shortlist.includes(id) ? t('savedShortlistBtn') : t('addShortlistBtn');
         saveLocal(); renderPublicApp();
       });
+      $('dmShareLinkBtn').addEventListener('click', () => {
+        if (state.activeDetailId) copyText(getPropertyShareUrl(state.activeDetailId), t('shareCopiedToast'));
+      });
       $('dmFactSheetBtn').addEventListener('click', () => {
         const item = state.listings.find(x => x.id === state.activeDetailId); if (!item) return;
         state.activeFactSheetId = item.id; $('detailModal').classList.add('hidden');
@@ -1816,13 +2039,13 @@
       $('dmInquireBtn').addEventListener('click', () => {
         const item = state.listings.find(x => x.id === state.activeDetailId);
         $('detailModal').classList.add('hidden');
-        if (item) $('cMsg').value = `สนใจทรัพย์รหัส #${item.id} (${item.title[state.lang] || item.title.th})`;
+        if (item) $('cMsg').value = `${t('inquireSinglePrefix')} #${item.id} (${getLocalizedListingText(item, 'title')})`;
         $('contactModal').classList.remove('hidden');
       });
       $('fsPrintBtn').addEventListener('click', () => window.print());
       $('fsDownloadBtn').addEventListener('click', () => {
         const item = state.listings.find(x => x.id === state.activeFactSheetId); if (!item) return;
-        const blob = new Blob([`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${item.id}</title></head><body>${buildFactSheetHTML(item)}</body></html>`], { type: 'text/html;charset=utf-8' });
+        const blob = new Blob([`<!DOCTYPE html><html lang="${state.lang}"><head><meta charset="UTF-8"><title>${item.id}</title></head><body>${buildFactSheetHTML(item)}</body></html>`], { type: 'text/html;charset=utf-8' });
         const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `FactSheet_${item.id}.html`; a.click();
         showToast(t('downloadedToast'));
       });
@@ -1835,18 +2058,18 @@
       $('shortlistInquireAllBtn').addEventListener('click', () => {
         if (!state.shortlist.length) return;
         $('shortlistDrawerBackdrop').classList.add('hidden');
-        $('cMsg').value = `สนใจสอบถามรายการทรัพย์: ${state.shortlist.map(id => '#' + id).join(', ')}`;
+        $('cMsg').value = `${t('inquireMultiPrefix')} ${state.shortlist.map(id => '#' + id).join(', ')}`;
         $('contactModal').classList.remove('hidden');
       });
       $('shortlistCopyAllBtn').addEventListener('click', () => {
         const items = state.shortlist.map(id => state.listings.find(x => x.id === id)).filter(Boolean);
-        if (items.length) copyText(items.map(i => `#${i.id} ${i.title[state.lang] || i.title.th}`).join('\n'), t('copiedToast'));
+        if (items.length) copyText(items.map(i => `#${i.id} ${getLocalizedListingText(i, 'title')} (${getPropertyShareUrl(i.id)})`).join('\n'), t('copiedToast'));
       });
 
       // Copy chips globally
       document.body.addEventListener('click', (e) => { const cp = e.target.closest('.copy-chip'); if (cp) copyText(cp.dataset.copy, t('copiedToast')); });
 
-      // Lead Forms (Consignment, Request, Contact) -> Save Local + Supabase + Email
+      // Lead Form 1: Consignment (Detailed + Province/District)
       $('conPhotoInput').addEventListener('change', async (e) => {
         for (const f of Array.from(e.target.files || []).slice(0, 6)) {
           try { state.consignPhotos.push(await processUploadedImage(f, false)); } catch (err) {}
@@ -1855,23 +2078,21 @@
         $('conPhotoPreviews').innerHTML = state.consignPhotos.map(src => `<img src="${src}" class="w-16 h-14 rounded-lg object-cover border shrink-0" />`).join('');
       });
 
-        $('consignForm').addEventListener('submit', async (e) => {
+      $('consignForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         const dealMap = { rent: 'ปล่อยเช่า', sale: 'ขาย', both: 'เช่าและขาย' }, typeMap = { warehouse: 'โกดัง', factory: 'โรงงานและโกดัง', land: 'ที่ดินอุตสาหกรรม' };
         const features = Array.from(document.querySelectorAll('.con-feat-cb:checked')).map(c => c.value);
+        const prov = $('conProvince').value, dist = $('conDistrict').value, sub = $('conSubdistrict').value.trim();
         const item = {
           date: new Date().toLocaleDateString('th-TH'),
           deal: state.consignDeal, dealLabel: dealMap[state.consignDeal],
           type: state.consignType, typeLabel: typeMap[state.consignType],
-          location: $('conLocation').value.trim(),
-          area: $('conArea').value.trim(),
-          landSize: $('conLandSize').value.trim(),
-          floorLoad: $('conFloorLoad').value.trim(),
-          height: $('conHeight').value.trim(),
-          zoning: $('conZoning').value,
-          mapUrl: $('conMapUrl').value.trim(),
-          price: $('conPrice').value.trim(),
-          features,
+          province: prov, district: dist, subdistrict: sub,
+          location: [sub, dist, prov].filter(Boolean).join(', '),
+          area: $('conArea').value.trim(), landSize: $('conLandSize').value.trim(),
+          floorLoad: $('conFloorLoad').value.trim(), height: $('conHeight').value.trim(),
+          zoning: $('conZoning').value, mapUrl: $('conMapUrl').value.trim(),
+          price: $('conPrice').value.trim(), features,
           highlight: [features.join(', '), $('conHighlight').value.trim()].filter(Boolean).join(' • '),
           ownerRole: $('conOwnerRole').value,
           ownerName: `${$('conOwnerName').value.trim()} (${$('conOwnerRole').value})`,
@@ -1880,8 +2101,36 @@
         };
         state.consignments.unshift(item); saveLocal(); await cloud.insertLead('consignment', item);
         sendEmailNotification('[FACTORY HUB] ฝากทรัพย์ใหม่', item);
-        $('consignForm').reset(); $('consignModal').classList.add('hidden'); showToast(t('consignSavedToast'));
+        $('consignForm').reset(); populateConsignDistricts(); $('consignModal').classList.add('hidden'); showToast(t('consignSavedToast'));
       });
+
+      // Lead Form 2: Property Request (Restored & Fixed!)
+      $('propertyRequestForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const item = {
+          date: new Date().toLocaleDateString('th-TH'),
+          purpose: $('reqPurpose').value, type: $('reqType').value,
+          zone: $('reqZone').value.trim(), area: $('reqArea').value.trim(),
+          budget: $('reqBudget').value.trim(), name: $('reqName').value.trim(),
+          contact: $('reqContact').value.trim(), note: $('reqNote').value.trim()
+        };
+        state.requests.unshift(item); saveLocal(); await cloud.insertLead('request', item);
+        sendEmailNotification('[FACTORY HUB] ฝากหาทรัพย์ใหม่', item);
+        $('propertyRequestForm').reset(); $('requestModal').classList.add('hidden'); showToast(t('savedReqToast'));
+      });
+
+      // Lead Form 3: Contact Sales (Restored & Fixed!)
+      $('contactForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const item = {
+          date: new Date().toLocaleDateString('th-TH'),
+          name: $('cName').value.trim(), contact: $('cPhone').value.trim(), message: $('cMsg').value.trim()
+        };
+        state.inquiries.unshift(item); saveLocal(); await cloud.insertLead('inquiry', item);
+        sendEmailNotification('[FACTORY HUB] ข้อความติดต่อ', item);
+        $('contactForm').reset(); $('contactModal').classList.add('hidden'); showToast(t('inquiryToast'));
+      });
+
       // Admin Stealth Login (#owner-admin or ?admin=1)
       let loginAttempts = 0, lockUntilTs = 0;
       const openLogin = () => {
@@ -1897,7 +2146,10 @@
       $('adminLoginForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         const errEl = $('adminLoginErr');
-        if (Date.now() < lockUntilTs) { errEl.textContent = `ระบบถูกล็อกชั่วคราว กรุณารอ ${Math.ceil((lockUntilTs - Date.now()) / 1000)} วินาที`; return errEl.classList.remove('hidden'); }
+        if (Date.now() < lockUntilTs) {
+          errEl.textContent = `ระบบถูกล็อกชั่วคราว กรุณารอ ${Math.ceil((lockUntilTs - Date.now()) / 1000)} วินาที`;
+          return errEl.classList.remove('hidden');
+        }
 
         const email = $('adminEmailInput').value.trim().toLowerCase(), pass = $('adminPassInput').value.trim();
         const allowed = (state.settings.ownerEmail || state.settings.email || '').trim().toLowerCase();
@@ -1922,14 +2174,17 @@
         }
       });
 
-      $('adminBackToSiteBtn').addEventListener('click', () => { $('adminDashboardView').classList.add('hidden'); $('publicAppView').classList.remove('hidden'); renderBrandUI(); renderPublicApp(); });
+      $('adminBackToSiteBtn').addEventListener('click', () => {
+        $('adminDashboardView').classList.add('hidden'); $('publicAppView').classList.remove('hidden');
+        renderBrandUI(); renderPublicApp();
+      });
       $('adminLogoutBtn').addEventListener('click', async () => {
         if (sbClient) await sbClient.auth.signOut();
         state.isAdmin = false; $('adminDashboardView').classList.add('hidden'); $('publicAppView').classList.remove('hidden');
         renderBrandUI(); renderPublicApp(); showToast('ออกจากระบบแล้ว');
       });
 
-      // Admin Inventory & Leads Actions
+      // Admin Inventory Actions (Share Link, Caption, Edit, Delete, Status)
       $('adminAddNewBtn').addEventListener('click', () => openAdminEditor(null));
       $('adminInventoryBody').addEventListener('change', async (e) => {
         if (!e.target.classList.contains('adm-avail-sel')) return;
@@ -1937,15 +2192,20 @@
         if (item) { item.availability = e.target.value; saveLocal(); await cloud.upsertListing(item); showToast('อัปเดตสถานะแล้ว'); }
       });
       $('adminInventoryBody').addEventListener('click', async (e) => {
+        const lnk = e.target.closest('.adm-link-btn');
+        if (lnk) return copyText(getPropertyShareUrl(lnk.dataset.id), 'คัดลอกลิงก์ทรัพย์แล้ว');
         const cap = e.target.closest('.adm-caption-btn');
-        if (cap) return copyText(buildSocialCaption(state.listings.find(x => x.id === cap.dataset.id)), 'คัดลอกแคปชันแล้ว');
+        if (cap) return copyText(buildSocialCaption(state.listings.find(x => x.id === cap.dataset.id)), 'คัดลอกแคปชันพร้อมลิงก์แล้ว');
         const ed = e.target.closest('.adm-edit-btn');
         if (ed) return openAdminEditor(ed.dataset.id);
         const del = e.target.closest('.adm-del-btn');
-        if (del) { state.listings = state.listings.filter(x => x.id !== del.dataset.id); saveLocal(); await cloud.deleteListing(del.dataset.id); renderAdminDashboard(); showToast('ลบประกาศแล้ว'); }
+        if (del) {
+          state.listings = state.listings.filter(x => x.id !== del.dataset.id);
+          saveLocal(); await cloud.deleteListing(del.dataset.id); renderAdminDashboard(); showToast('ลบประกาศแล้ว');
+        }
       });
 
-      // Unified Lead Delete & Consign Publish
+      // Unified Lead Delete & Full Auto-Fill Consignment -> Admin Editor
       $('adminDashboardView').addEventListener('click', async (e) => {
         const del = e.target.closest('.adm-lead-del');
         if (del) {
@@ -1958,18 +2218,91 @@
         if (pub) {
           const c = state.consignments[Number(pub.dataset.idx)]; if (!c) return;
           openAdminEditor(null);
-          $('edType').value = c.type || 'warehouse'; $('edTitleTh').value = `${c.typeLabel} ${c.area} | ${c.location}`;
-          $('edDescTh').value = `${c.highlight ? c.highlight + ' • ' : ''}ราคา ${c.price}`; $('edDistrict').value = c.location; $('edSubdistrict').value = '-';
-          const numArea = parseInt(String(c.area).replace(/[^0-9]/g, ''), 10); if (numArea) $('edArea').value = numArea;
-          $('edIsRent').checked = c.deal === 'rent' || c.deal === 'both'; $('edIsSale').checked = c.deal === 'sale' || c.deal === 'both';
-          state.editorImages = [...(c.photos || [])]; renderEditorPhotoGrid();
+
+          $('edType').value = c.type || 'warehouse';
+          $('edTitleTh').value = `${c.typeLabel || 'โกดัง'} ${c.area || ''} ตร.ม. | ${[c.district, c.province].filter(Boolean).join(', ') || c.location}`;
+          $('edDescTh').value = [
+            c.highlight ? `จุดเด่น: ${c.highlight}` : '',
+            c.price ? `ราคาเสนอ: ${c.price}` : '',
+            c.landSize ? `ขนาดที่ดิน: ${c.landSize}` : ''
+          ].filter(Boolean).join('\n');
+
+          if (c.province && LOCATIONS[c.province]) {
+            $('edProvince').value = c.province;
+            updateEditorDistrictDatalist();
+          }
+          $('edDistrict').value = c.district || c.location || '';
+          $('edSubdistrict').value = c.subdistrict || '-';
+
+          const numArea = parseInt(String(c.area || '').replace(/[^0-9]/g, ''), 10);
+          if (numArea) $('edArea').value = numArea;
+          $('edLandSize').value = c.landSize || '';
+          if (c.floorLoad) $('edFloorLoad').value = Number(c.floorLoad) || 0;
+          $('edHeight').value = c.height || '';
+          if (c.zoning && c.zoning !== 'unknown') $('edZoning').value = c.zoning;
+
+          const feats = Array.isArray(c.features) ? c.features : [];
+          $('edThreePhase').checked = feats.includes('ไฟ 3 เฟส');
+          $('edRorNgor4').checked = feats.includes('ขอใบ รง.4 ได้');
+          if (feats.includes('ตู้ 40 ฟุตเข้าได้')) $('edTruck').value = '40ft_inside';
+
+          $('edIsRent').checked = c.deal === 'rent' || c.deal === 'both';
+          $('edIsSale').checked = c.deal === 'sale' || c.deal === 'both';
+          const numPrice = parseInt(String(c.price || '').replace(/[^0-9]/g, ''), 10);
+          if (numPrice) {
+            if (c.deal === 'sale') $('edSalePrice').value = numPrice;
+            else $('edRentPrice').value = numPrice;
+          }
+
+          $('edSourceType').value = c.ownerRole === 'Co-Agent' ? 'coagent' : 'direct';
+          $('edPrivOwner').value = c.ownerName || '';
+          $('edPrivPhone').value = c.ownerContact || '';
+          $('edPrivExactMap').value = c.mapUrl || '';
+
+          state.editorImages = [...(c.photos || [])];
+          renderEditorPhotoGrid();
+          showToast('ดึงข้อมูลทรัพย์มาลงแบบฟอร์มเรียบร้อยแล้ว');
         }
       });
 
-      // Admin Editor Photos & Submit
+      // Admin Editor: Auto-Translate Button (TH -> EN / ZH)
+      $('edAutoTranslateBtn').addEventListener('click', async () => {
+        const thTitle = $('edTitleTh').value.trim();
+        const thDesc = $('edDescTh').value.trim() || thTitle;
+        if (!thTitle) return showToast('กรุณากรอกหัวข้อภาษาไทยก่อนกดแปลอัตโนมัติ');
+
+        const btn = $('edAutoTranslateBtn');
+        const oldHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<span>กำลังแปล...</span>';
+
+        const spec = {
+          type: $('edType').value, province: $('edProvince').value, district: $('edDistrict').value.trim(),
+          areaSqm: Number($('edArea').value) || 0, landSizeText: $('edLandSize').value.trim(),
+          floorLoad: Number($('edFloorLoad').value) || 0, clearHeight: $('edHeight').value.trim(),
+          zoning: $('edZoning').value, threePhase: $('edThreePhase').checked,
+          licenses: $('edRorNgor4').checked ? ['rorngor4'] : []
+        };
+        const res = await autoTranslateListingFields(spec, thTitle, thDesc);
+        $('edTitleEn').value = res.enTitle;
+        $('edDescEn').value = res.enDesc;
+        $('edTitleZh').value = res.zhTitle;
+        $('edDescZh').value = res.zhDesc;
+
+        btn.disabled = false;
+        btn.innerHTML = oldHtml;
+        if (window.lucide) lucide.createIcons();
+        showToast('แปลเป็นภาษาอังกฤษและจีนเรียบร้อยแล้ว!');
+      });
+
+      // Admin Editor Photos & Submit (Auto-Translate empty EN/ZH on Save)
       $('edPhotoInput').addEventListener('change', async (e) => {
         const files = Array.from(e.target.files || []);
-        for (const f of files) { try { state.editorImages.push(await processUploadedImage(f, $('edAutoWatermark').checked, state.settings.brandName, $('edCode').value.trim().toUpperCase())); } catch (err) {} }
+        for (const f of files) {
+          try {
+            state.editorImages.push(await processUploadedImage(f, $('edAutoWatermark').checked, state.settings.brandName, $('edCode').value.trim().toUpperCase()));
+          } catch (err) {}
+        }
         e.target.value = ''; renderEditorPhotoGrid();
       });
       $('edPhotoPreviewGrid').addEventListener('click', (e) => {
@@ -1979,26 +2312,57 @@
 
       $('adminEditorForm').addEventListener('submit', async (e) => {
         e.preventDefault();
+        const saveBtn = $('edSaveSubmitBtn');
+        const oldBtnText = saveBtn.textContent;
+        saveBtn.disabled = true;
+        saveBtn.textContent = 'กำลังแปลภาษาและบันทึก...';
+
         const origId = $('edOriginalId').value, statuses = [];
         if ($('edIsRent').checked) statuses.push('rent'); if ($('edIsSale').checked) statuses.push('sale');
         if (!statuses.length) statuses.push('rent');
+
         const thTitle = $('edTitleTh').value.trim(), thDesc = $('edDescTh').value.trim() || thTitle;
+        let enTitle = $('edTitleEn').value.trim(), enDesc = $('edDescEn').value.trim();
+        let zhTitle = $('edTitleZh').value.trim(), zhDesc = $('edDescZh').value.trim();
+
+        const baseSpec = {
+          type: $('edType').value, province: $('edProvince').value, district: $('edDistrict').value.trim(),
+          areaSqm: Number($('edArea').value) || 1000, landSizeText: $('edLandSize').value.trim() || '-',
+          clearHeight: $('edHeight').value.trim() || '-', floorLoad: Number($('edFloorLoad').value) || 0,
+          threePhase: $('edThreePhase').checked, zoning: $('edZoning').value,
+          licenses: $('edRorNgor4').checked ? ['rorngor4'] : ['warehouse_lic']
+        };
+
+        if (!enTitle || !zhTitle || !enDesc || !zhDesc) {
+          const translated = await autoTranslateListingFields(baseSpec, thTitle, thDesc);
+          if (!enTitle) enTitle = translated.enTitle;
+          if (!enDesc) enDesc = translated.enDesc;
+          if (!zhTitle) zhTitle = translated.zhTitle;
+          if (!zhDesc) zhDesc = translated.zhDesc;
+        }
+
         const item = {
           id: $('edCode').value.trim().toUpperCase(), availability: $('edAvail').value, dateAdded: new Date().toISOString().slice(0, 10),
-          type: $('edType').value, statuses, province: $('edProvince').value, district: $('edDistrict').value.trim(), subdistrict: $('edSubdistrict').value.trim(),
-          areaSqm: Number($('edArea').value) || 1000, landSizeText: $('edLandSize').value.trim() || '-', clearHeight: $('edHeight').value.trim() || '-',
-          floorLoad: Number($('edFloorLoad').value) || 0, threePhase: $('edThreePhase').checked, zoning: $('edZoning').value,
-          licenses: $('edRorNgor4').checked ? ['rorngor4'] : ['warehouse_lic'], truckSize: $('edTruck').value,
+          ...baseSpec, statuses, subdistrict: $('edSubdistrict').value.trim(), truckSize: $('edTruck').value,
           rentPrice: $('edRentPrice').value ? Number($('edRentPrice').value) : null, salePrice: $('edSalePrice').value ? Number($('edSalePrice').value) : null,
           publicMapUrl: $('edPublicMapUrl').value.trim(),
-          privateBroker: { sourceType: $('edSourceType').value, owner: $('edPrivOwner').value.trim(), phone: $('edPrivPhone').value.trim(), floorPrice: $('edPrivFloor').value.trim(), comm: $('edPrivComm').value.trim(), exactMap: $('edPrivExactMap').value.trim(), driveUrl: $('edPrivDriveUrl').value.trim() },
+          privateBroker: {
+            sourceType: $('edSourceType').value, owner: $('edPrivOwner').value.trim(), phone: $('edPrivPhone').value.trim(),
+            floorPrice: $('edPrivFloor').value.trim(), comm: $('edPrivComm').value.trim(),
+            exactMap: $('edPrivExactMap').value.trim(), driveUrl: $('edPrivDriveUrl').value.trim()
+          },
           images: state.editorImages.length ? [...state.editorImages] : [IMAGES.factoryBlue],
-          title: { th: thTitle, en: $('edTitleEn').value.trim() || thTitle, zh: $('edTitleZh').value.trim() || thTitle },
-          desc: { th: thDesc, en: $('edDescEn').value.trim() || thDesc, zh: $('edDescZh').value.trim() || thDesc }
+          title: { th: thTitle, en: enTitle, zh: zhTitle },
+          desc: { th: thDesc, en: enDesc, zh: zhDesc }
         };
+
         if (origId) { const idx = state.listings.findIndex(x => x.id === origId); if (idx >= 0) state.listings[idx] = item; }
         else state.listings.unshift(item);
-        $('adminEditorModal').classList.add('hidden'); saveLocal(); await cloud.upsertListing(item); renderAdminDashboard(); showToast('บันทึกข้อมูลทรัพย์แล้ว');
+
+        saveLocal(); await cloud.upsertListing(item);
+        saveBtn.disabled = false; saveBtn.textContent = oldBtnText;
+        $('adminEditorModal').classList.add('hidden');
+        renderAdminDashboard(); showToast('บันทึกและแปลข้อมูลทรัพย์เรียบร้อยแล้ว');
       });
 
       // Customizer & Settings
@@ -2079,6 +2443,13 @@
       initEvents();
       await cloud.pullAll();
       applyLanguage('th');
+
+      // Deep-link: Auto-open shared property modal (?property=ID)
+      const sharedId = new URLSearchParams(location.search).get('property');
+      if (sharedId) {
+        const target = state.listings.find(x => x.id.toLowerCase() === sharedId.toLowerCase());
+        if (target) openDetailModal(target.id);
+      }
     });
   </script>
 </body>
