@@ -1583,7 +1583,126 @@
       bindModal('requestModal', 'closeRequestModal', ['openRequestModalNav', 'openRequestFromFooter', 'emptyRequestBtn']);
       bindModal('contactModal', 'closeContactModal', ['floatingContactBtn', 'openContactFromFooter']);
       bindModal('servicesFaqModal', 'closeServicesFaqModal', ['openServicesFaqNav'], () => {
-        $('servicesFaqBody').innerHTML = `<div class="space-y-3"><p class="font-bold text-bronze-700">บริการจัดหาโกดัง โรงงาน พื้นที่สีม่วง &amp; ที่ปรึกษา รง.4 / Free Zone</p><p class="text-espresso-700">ครอบคลุม กทม. สมุทรปราการ ปทุมธานี และ EEC รองรับภาษาไทย อังกฤษ และจีน</p></div>`;
+        const data = {
+          th: {
+            sTitle: 'บริการของเรา (Industrial Brokerage & Advisory)',
+            services: [
+              { icon: 'factory', t: 'จัดหาโกดัง โรงงาน & ที่ดินสีม่วง', d: 'คัดทรัพย์ตรงสเปกในโซน กทม. สมุทรปราการ ปทุมธานี และ EEC (ชลบุรี ระยอง ฉะเชิงเทรา)' },
+              { icon: 'file-check-2', t: 'ที่ปรึกษา รง.4, BOI & Free Zone', d: 'ตรวจสอบผังเมือง สเปกพื้นรับน้ำหนัก ไฟฟ้า 3 เฟส และความพร้อมในการขอใบอนุญาต' },
+              { icon: 'hammer', t: 'สร้างตามสเปก (Built-to-Suit)', d: 'ประสานงานผู้พัฒนาโครงการออกแบบและก่อสร้างโกดัง/โรงงานตามความต้องการเฉพาะทาง' },
+              { icon: 'globe', t: 'ดูแลนักลงทุน 3 ภาษา (TH/EN/ZH)', d: 'สื่อสารคล่องตัวทั้งไทย อังกฤษ จีน พร้อมจัดทำใบสรุปทรัพย์ (Fact Sheet) เปรียบเทียบให้ตัดสินใจง่าย' }
+            ],
+            pTitle: 'ขั้นตอนการทำงานกับเรา',
+            steps: ['1. แจ้งสเปก & งบประมาณ', '2. คัดทรัพย์ & ส่ง Fact Sheet', '3. นัดชมสถานที่จริง', '4. เจรจาเงื่อนไข & ทำสัญญา'],
+            fTitle: 'คำถามที่พบบ่อย (FAQ)',
+            faqs: [
+              { q: 'พื้นที่สีม่วงกับสีม่วงลายต่างกันอย่างไร?', a: 'พื้นที่สีม่วง (อุตสาหกรรม) สามารถตั้งโรงงานผลิตและขอใบ รง.4 ได้หลากหลายประเภท ส่วนสีม่วงลาย (คลังสินค้า/อุตสาหกรรมเบา) เหมาะกับโกดัง โลจิสติกส์ และอุตสาหกรรมที่ไม่มีมลพิษ' },
+              { q: 'สัญญาเช่าโกดัง/โรงงานมาตรฐานมีเงื่อนไขอย่างไร?', a: 'โดยทั่วไปสัญญาขั้นต่ำ 3 ปี ชำระเงินประกันความเสียหาย 3 เดือน + ค่าเช่าล่วงหน้า 1 เดือน (สามารถคำนวณยอดแรกเข้าได้ในหน้าทรัพย์แต่ละรายการ)' },
+              { q: 'Free Zone (เขตปลอดอากร) เหมาะกับธุรกิจแบบไหน?', a: 'เหมาะกับธุรกิจนำเข้า-ส่งออก ศูนย์กระจายสินค้าระหว่างประเทศ หรือโรงงานที่ต้องการสิทธิประโยชน์ด้านการยกเว้นภาษีอากรศุลกากรและ VAT' },
+              { q: 'บริษัทต่างชาติสามารถซื้อที่ดินหรือโรงงานในไทยได้หรือไม่?', a: 'สามารถถือครองกรรมสิทธิ์ได้หากตั้งอยู่ในนิคมอุตสาหกรรม (กนอ.) หรือได้รับบัตรส่งเสริมการลงทุนจาก BOI รวมถึงทางเลือกการเช่าระยะยาว 30 ปี' },
+              { q: 'ลูกค้าที่ฝากหาทรัพย์ต้องเสียค่าบริการนายหน้าไหม?', a: 'ไม่มีค่าใช้จ่ายใดๆ สำหรับผู้เช่าหรือผู้ซื้อครับ ทีมงานช่วยคัดทรัพย์ พาดูหน้างาน และช่วยเจรจาเงื่อนไขให้ฟรีตลอดกระบวนการ' }
+            ],
+            ctaText: 'ยังไม่แน่ใจเรื่องผังเมืองหรือสเปกที่เหมาะกับธุรกิจ?',
+            btnReq: 'ฝากหาทรัพย์ตามสเปก',
+            btnCon: 'ปรึกษาทีมขายฟรี'
+          },
+          en: {
+            sTitle: 'Our Services (Industrial Brokerage & Advisory)',
+            services: [
+              { icon: 'factory', t: 'Warehouse, Factory & Land Sourcing', d: 'Curated industrial properties across Greater Bangkok and Thailand EEC.' },
+              { icon: 'file-check-2', t: 'Ror Ngor 4, BOI & Free Zone Advisory', d: 'Zoning checks, floor load & 3-phase power verification, and factory license readiness.' },
+              { icon: 'hammer', t: 'Built-to-Suit Solutions', d: 'Custom-built warehouses and factories tailored to your operational specs.' },
+              { icon: 'globe', t: 'Trilingual Support (TH / EN / ZH)', d: 'Seamless advisory for local and overseas investors with printable Fact Sheets.' }
+            ],
+            pTitle: 'How We Work',
+            steps: ['1. Share Your Specs', '2. Curated Shortlist', '3. Site Inspection', '4. Negotiation & Closing'],
+            fTitle: 'Frequently Asked Questions',
+            faqs: [
+              { q: 'Purple Zone vs. Light Purple Zone: What is the difference?', a: 'Solid Purple Zone supports full manufacturing & Ror Ngor 4 licenses. Light Purple Zone is geared toward logistics warehouses and non-polluting light industry.' },
+              { q: 'What are standard industrial lease terms in Thailand?', a: 'Typically a 3-year minimum lease with 3 months security deposit + 1 month advance rent.' },
+              { q: 'Who benefits most from a Free Zone warehouse?', a: 'Import/export companies and regional hubs seeking customs duty and VAT exemptions.' },
+              { q: 'Can foreign companies own industrial land or factories in Thailand?', a: 'Yes, through BOI promotion or inside IEAT Industrial Estates. Long-term leases (up to 30 years) are also available.' },
+              { q: 'Is there any agency fee for tenants or buyers?', a: 'Zero cost for tenants and buyers. Our sourcing, site tours, and negotiation support are completely free.' }
+            ],
+            ctaText: 'Need help checking zoning or finding the right spec?',
+            btnReq: 'Submit Property Request',
+            btnCon: 'Consult Our Team'
+          },
+          zh: {
+            sTitle: '我们的核心服务 (泰国工业地产顾问)',
+            services: [
+              { icon: 'factory', t: '厂房、仓库与紫色工业地选址', d: '覆盖大曼谷及 EEC 东部经济走廊（春武里、罗勇、北柳），严选合规物业。' },
+              { icon: 'file-check-2', t: 'Ror Ngor 4 执照、BOI 与保税区咨询', d: '协助核验土地规划色块、地面承重、三相电变压器及办照条件。' },
+              { icon: 'hammer', t: '定制厂房开发 (Built-to-Suit)', d: '对接优质开发商，按企业工艺与高度承重要求量身定制厂房仓库。' },
+              { icon: 'globe', t: '中泰英三语全程服务', d: '专为中国及海外制造企业提供高效看厂、谈判与签约协助，附专业房源简报。' }
+            ],
+            pTitle: '服务流程',
+            steps: ['1. 提交选址需求', '2. 精选匹配与简报', '3. 实地考察看厂', '4. 商务谈判与签约'],
+            fTitle: '常见问题 (FAQ)',
+            faqs: [
+              { q: '紫色工业区和紫点区有什么区别？', a: '纯紫色工业区可办理 Ror Ngor 4 工厂执照并进行常规/重型生产；紫点区主要面向物流仓储及无污染轻工业。' },
+              { q: '泰国厂房仓库标准租约条件是什么？', a: '通常最短租期为 3 年，标准付款方式为押三付一（3个月押金 + 1个月预付租金）。' },
+              { q: '哪些企业适合选择 Free Zone 保税区？', a: '适合跨境电商、进出口贸易及转口加工企业，可享受关税与增值税减免政策。' },
+              { q: '外资企业可以在泰国购买工业用地或厂房吗？', a: '可以。通过申请 BOI 投资促进优惠或在工业园区 (IEAT) 内均可合法持有土地永久产权，亦可选择 30 年长期租赁。' },
+              { q: '委托选址需要支付中介费吗？', a: '对租客和买家完全免费，全程不收取任何选址、带看或咨询费用。' }
+            ],
+            ctaText: '不确定您的行业适合哪种色块或园区？',
+            btnReq: '提交选址需求',
+            btnCon: '免费咨询顾问'
+          }
+        }[state.lang];
+
+        $('servicesFaqBody').innerHTML = `
+          <div>
+            <h4 class="font-bold text-espresso-900 text-base mb-3">${data.sTitle}</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${data.services.map(s => `
+                <div class="p-4 rounded-2xl bg-sand-50 border border-sand-200 flex items-start gap-3">
+                  <div class="w-9 h-9 rounded-xl bg-bronze-100 text-bronze-700 flex items-center justify-center shrink-0">
+                    <i data-lucide="${s.icon}" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <div class="font-bold text-espresso-900 text-sm">${s.t}</div>
+                    <p class="text-xs text-espresso-700/85 mt-1 leading-relaxed">${s.d}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-sand-200">
+            <h4 class="font-bold text-espresso-900 text-sm mb-3">${data.pTitle}</h4>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              ${data.steps.map(st => `<div class="p-2.5 rounded-xl bg-bronze-50 border border-bronze-400/30 text-center text-xs font-bold text-bronze-700">${st}</div>`).join('')}
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-sand-200">
+            <h4 class="font-bold text-espresso-900 text-base mb-3">${data.fTitle}</h4>
+            <div class="space-y-2">
+              ${data.faqs.map(f => `
+                <details class="group p-3.5 rounded-2xl bg-sand-50 border border-sand-200">
+                  <summary class="font-bold text-espresso-900 text-xs sm:text-sm cursor-pointer list-none flex items-center justify-between gap-2">
+                    <span>${f.q}</span>
+                    <span class="text-bronze-600 text-base font-bold group-open:rotate-45 transition-transform shrink-0">+</span>
+                  </summary>
+                  <p class="mt-2 pt-2 border-t border-sand-200/70 text-xs text-espresso-700 leading-relaxed">${f.a}</p>
+                </details>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-espresso-900 text-white flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="text-xs sm:text-sm font-medium text-sand-100 text-center sm:text-left">${data.ctaText}</div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" id="sfOpenReqBtn" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold transition-colors">${data.btnReq}</button>
+              <button type="button" id="sfOpenConBtn" class="px-4 py-2 rounded-xl bg-bronze-600 hover:bg-bronze-500 text-xs font-semibold transition-colors">${data.btnCon}</button>
+            </div>
+          </div>
+        `;
+        $('sfOpenReqBtn')?.addEventListener('click', () => { $('servicesFaqModal').classList.add('hidden'); $('requestModal').classList.remove('hidden'); });
+        $('sfOpenConBtn')?.addEventListener('click', () => { $('servicesFaqModal').classList.add('hidden'); $('contactModal').classList.remove('hidden'); });
+        if (window.lucide) lucide.createIcons();
       });
       bindModal('adminLoginModal', 'closeAdminLoginModal');
       bindModal('adminEditorModal', 'closeEditorModal');
