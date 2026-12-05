@@ -555,10 +555,6 @@
           <div class="flex flex-wrap items-center gap-2">
             <button type="button" id="dmShortlistBtn" class="px-3.5 py-2.5 rounded-xl border border-sand-300 hover:border-bronze-500 text-sm font-semibold text-espresso-900 inline-flex items-center gap-1.5"><i data-lucide="heart" class="w-4 h-4 text-bronze-600"></i><span id="dmShortlistText" data-i18n="addShortlistBtn">เก็บในรายการสนใจ</span></button>
             <button type="button" id="dmFactSheetBtn" class="px-4 py-2.5 rounded-xl bg-sand-100 hover:bg-sand-200 text-espresso-900 text-sm font-semibold inline-flex items-center gap-1.5"><i data-lucide="file-text" class="w-4 h-4 text-bronze-700"></i><span data-i18n="factSheetBtn">พิมพ์ / บันทึก Fact Sheet</span></button>
-            <button type="button" id="dmShareLinkBtn" class="px-3.5 py-2.5 rounded-xl bg-sand-100 hover:bg-sand-200 text-espresso-900 text-sm font-semibold inline-flex items-center gap-1.5">
-              <i data-lucide="share-2" class="w-4 h-4 text-bronze-700"></i>
-              <span>แชร์ลิงก์</span>
-            </button>
           </div>
           <button type="button" id="dmInquireBtn" class="px-6 py-2.5 rounded-xl bg-bronze-600 hover:bg-bronze-700 text-white text-sm font-semibold shadow-sm inline-flex items-center gap-2"><i data-lucide="phone-call" class="w-4 h-4"></i><span data-i18n="inquireThisBtn">สอบถาม / นัดชมทรัพย์นี้</span></button>
         </div>
@@ -583,7 +579,7 @@
     </div>
   </div>
 
- <!-- Owner Consignment Modal (Detailed + Province/District Select) -->
+  <!-- Owner Consignment Modal (Detailed) -->
   <div id="consignModal" class="hidden fixed inset-0 z-50 bg-espresso-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
     <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto custom-scroll shadow-2xl border border-sand-200">
       <div class="sticky top-0 z-10 px-5 py-4 bg-espresso-900 text-white flex items-center justify-between">
@@ -614,26 +610,20 @@
           </div>
         </div>
 
-        <!-- 2. ทำเล (เลือกจังหวัด/อำเภอได้) & พื้นที่ & ราคา -->
+        <!-- 2. ทำเล & พื้นที่ & ราคา -->
         <div class="p-4 rounded-2xl bg-sand-50 border border-sand-200 space-y-3">
           <div class="font-bold text-espresso-900 text-xs">3. ทำเล ขนาดพื้นที่ และราคา</div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <div>
-              <label class="block font-semibold text-espresso-800 text-xs mb-1">จังหวัด *</label>
-              <select id="conProvince" required class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white"></select>
-            </div>
-            <div>
-              <label class="block font-semibold text-espresso-800 text-xs mb-1">อำเภอ / เขต *</label>
-              <select id="conDistrict" required class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white"></select>
-            </div>
-            <div>
-              <label class="block font-semibold text-espresso-800 text-xs mb-1">ตำบล / นิคมฯ / ถนน</label>
-              <input type="text" id="conSubdistrict" placeholder="เช่น บ่อวิน / อมตะซิตี้" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white" />
-            </div>
-          </div>
-
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="block font-semibold text-espresso-800 text-xs mb-1">ทำเล / อำเภอ / จังหวัด *</label><input type="text" id="conLocation" required placeholder="เช่น บ่อวิน ศรีราชา ชลบุรี" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white" /></div>
             <div><label class="block font-semibold text-espresso-800 text-xs mb-1">ราคาที่ต้องการ (บาท) *</label><input type="text" id="conPrice" required placeholder="เช่น เช่า 250,000/ด. หรือ ขาย 45 ลบ." class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white" /></div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div><label class="block font-semibold text-espresso-800 text-xs mb-1">พื้นที่อาคาร (ตร.ม.) *</label><input type="text" id="conArea" required placeholder="เช่น 2,500" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white" /></div>
+            <div><label class="block font-semibold text-espresso-800 text-xs mb-1">ขนาดที่ดิน (ไร่/ตร.ว.)</label><input type="text" id="conLandSize" placeholder="เช่น 3 ไร่" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white" /></div>
+            <div><label class="block font-semibold text-espresso-800 text-xs mb-1">รับน้ำหนัก (ตัน/ตร.ม.)</label><input type="number" step="0.5" min="0" id="conFloorLoad" placeholder="เช่น 3" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white" /></div>
+            <div><label class="block font-semibold text-espresso-800 text-xs mb-1">ความสูงเคลียร์ (ม.)</label><input type="text" id="conHeight" placeholder="เช่น 10 ม." class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white" /></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block font-semibold text-espresso-800 text-xs mb-1">สีผังเมือง</label>
               <select id="conZoning" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white">
@@ -645,18 +635,7 @@
                 <option value="unknown">ไม่ทราบสีผังเมือง</option>
               </select>
             </div>
-          </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <div><label class="block font-semibold text-espresso-800 text-xs mb-1">พื้นที่อาคาร (ตร.ม.) *</label><input type="text" id="conArea" required placeholder="เช่น 2,500" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white" /></div>
-            <div><label class="block font-semibold text-espresso-800 text-xs mb-1">ขนาดที่ดิน (ไร่/ตร.ว.)</label><input type="text" id="conLandSize" placeholder="เช่น 3 ไร่" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white" /></div>
-            <div><label class="block font-semibold text-espresso-800 text-xs mb-1">รับน้ำหนัก (ตัน/ตร.ม.)</label><input type="number" step="0.5" min="0" id="conFloorLoad" placeholder="เช่น 3" class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white" /></div>
-            <div><label class="block font-semibold text-espresso-800 text-xs mb-1">ความสูงเคลียร์ (ม.)</label><input type="text" id="conHeight" placeholder="เช่น 10 ม." class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white" /></div>
-          </div>
-
-          <div>
-            <label class="block font-semibold text-espresso-800 text-xs mb-1">ลิงก์ Google Maps (ถ้ามี)</label>
-            <input type="url" id="conMapUrl" placeholder="https://maps.app.goo.gl/..." class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white" />
+            <div><label class="block font-semibold text-espresso-800 text-xs mb-1">ลิงก์ Google Maps (ถ้ามี)</label><input type="url" id="conMapUrl" placeholder="https://maps.app.goo.gl/..." class="w-full px-3 py-2 rounded-xl border border-sand-300 bg-white" /></div>
           </div>
         </div>
 
@@ -1517,7 +1496,7 @@
           <td class="px-4 py-3 text-xs"><div>${item.district}, ${item.province}</div><div class="font-semibold">${fmt(item.areaSqm)} m²</div></td>
           <td class="px-4 py-3 text-xs">${item.rentPrice ? `<div class="font-bold text-bronze-700">เช่า ฿${fmt(item.rentPrice)}</div>` : ''}${item.salePrice ? `<div class="font-bold">ขาย ฿${fmt(item.salePrice)}</div>` : ''}</td>
           <td class="px-4 py-3"><select class="adm-avail-sel px-2.5 py-1 rounded-lg border border-sand-300 text-xs font-semibold bg-white" data-id="${item.id}"><option value="available" ${item.availability === 'available' ? 'selected' : ''}>🟢 ว่าง</option><option value="reserved" ${item.availability === 'reserved' ? 'selected' : ''}>🟡 ติดจอง</option><option value="closed" ${item.availability === 'closed' ? 'selected' : ''}>⚫ ปิดดีลแล้ว</option></select></td>
-          <td class="px-4 py-3 text-right"><div class="inline-flex gap-1.5"><button type="button" class="adm-link-btn px-2.5 py-1.5 rounded-lg bg-sand-100 hover:bg-sand-200 text-espresso-900 text-xs font-semibold" data-id="${item.id}">ลิงก์</button><button type="button" class="adm-caption-btn px-2.5 py-1.5 rounded-lg bg-bronze-50 text-bronze-700 text-xs font-semibold" data-id="${item.id}">แคปชัน</button><button type="button" class="adm-edit-btn px-2.5 py-1.5 rounded-lg bg-sand-100 text-espresso-900 text-xs font-semibold" data-id="${item.id}">แก้ไข</button><button type="button" class="adm-del-btn px-2.5 py-1.5 rounded-lg bg-red-50 text-red-700 text-xs font-semibold" data-id="${item.id}">ลบ</button></div></td>
+          <td class="px-4 py-3 text-right"><div class="inline-flex gap-1.5"><button type="button" class="adm-caption-btn px-2.5 py-1.5 rounded-lg bg-bronze-50 text-bronze-700 text-xs font-semibold" data-id="${item.id}">แคปชัน</button><button type="button" class="adm-edit-btn px-2.5 py-1.5 rounded-lg bg-sand-100 text-espresso-900 text-xs font-semibold" data-id="${item.id}">แก้ไข</button><button type="button" class="adm-del-btn px-2.5 py-1.5 rounded-lg bg-red-50 text-red-700 text-xs font-semibold" data-id="${item.id}">ลบ</button></div></td>
         </tr>
       `).join('');
 
@@ -1829,11 +1808,6 @@
         $('dmShortlistText').textContent = state.shortlist.includes(id) ? t('savedShortlistBtn') : t('addShortlistBtn');
         saveLocal(); renderPublicApp();
       });
-      $('dmShareLinkBtn')?.addEventListener('click', () => {
-        if (!state.activeDetailId) return;
-        const shareUrl = `${location.origin}${location.pathname}?property=${encodeURIComponent(state.activeDetailId)}`;
-        copyText(shareUrl, 'คัดลอกลิงก์ทรัพย์นี้แล้ว พร้อมส่งให้ลูกค้า');
-      });
       $('dmFactSheetBtn').addEventListener('click', () => {
         const item = state.listings.find(x => x.id === state.activeDetailId); if (!item) return;
         state.activeFactSheetId = item.id; $('detailModal').classList.add('hidden');
@@ -1881,34 +1855,15 @@
         $('conPhotoPreviews').innerHTML = state.consignPhotos.map(src => `<img src="${src}" class="w-16 h-14 rounded-lg object-cover border shrink-0" />`).join('');
       });
 
-        function populateConsignDistricts() {
-        const prov = $('conProvince')?.value;
-        const dists = LOCATIONS[prov] || [];
-        if ($('conDistrict')) {
-          $('conDistrict').innerHTML = `<option value="">-- เลือกอำเภอ / เขต --</option>` +
-            dists.map(d => `<option value="${d}">${d}</option>`).join('');
-        }
-      }
-      if ($('conProvince')) {
-        $('conProvince').innerHTML = `<option value="">-- เลือกจังหวัด --</option>` +
-          Object.keys(LOCATIONS).map(p => `<option value="${p}">${p}</option>`).join('');
-        $('conProvince').addEventListener('change', populateConsignDistricts);
-        populateConsignDistricts();
-      }
-
-      $('consignForm').addEventListener('submit', async (e) => {
+        $('consignForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         const dealMap = { rent: 'ปล่อยเช่า', sale: 'ขาย', both: 'เช่าและขาย' }, typeMap = { warehouse: 'โกดัง', factory: 'โรงงานและโกดัง', land: 'ที่ดินอุตสาหกรรม' };
         const features = Array.from(document.querySelectorAll('.con-feat-cb:checked')).map(c => c.value);
-        const prov = $('conProvince').value;
-        const dist = $('conDistrict').value;
-        const sub = $('conSubdistrict').value.trim();
         const item = {
           date: new Date().toLocaleDateString('th-TH'),
           deal: state.consignDeal, dealLabel: dealMap[state.consignDeal],
           type: state.consignType, typeLabel: typeMap[state.consignType],
-          province: prov, district: dist, subdistrict: sub,
-          location: [sub, dist, prov].filter(Boolean).join(', '),
+          location: $('conLocation').value.trim(),
           area: $('conArea').value.trim(),
           landSize: $('conLandSize').value.trim(),
           floorLoad: $('conFloorLoad').value.trim(),
@@ -1925,7 +1880,7 @@
         };
         state.consignments.unshift(item); saveLocal(); await cloud.insertLead('consignment', item);
         sendEmailNotification('[FACTORY HUB] ฝากทรัพย์ใหม่', item);
-        $('consignForm').reset(); populateConsignDistricts(); $('consignModal').classList.add('hidden'); showToast(t('consignSavedToast'));
+        $('consignForm').reset(); $('consignModal').classList.add('hidden'); showToast(t('consignSavedToast'));
       });
       // Admin Stealth Login (#owner-admin or ?admin=1)
       let loginAttempts = 0, lockUntilTs = 0;
@@ -1982,8 +1937,6 @@
         if (item) { item.availability = e.target.value; saveLocal(); await cloud.upsertListing(item); showToast('อัปเดตสถานะแล้ว'); }
       });
       $('adminInventoryBody').addEventListener('click', async (e) => {
-        const lnk = e.target.closest('.adm-link-btn');
-        if (lnk) return copyText(`${location.origin}${location.pathname}?property=${encodeURIComponent(lnk.dataset.id)}`, 'คัดลอกลิงก์ทรัพย์แล้ว');
         const cap = e.target.closest('.adm-caption-btn');
         if (cap) return copyText(buildSocialCaption(state.listings.find(x => x.id === cap.dataset.id)), 'คัดลอกแคปชันแล้ว');
         const ed = e.target.closest('.adm-edit-btn');
@@ -2005,55 +1958,13 @@
         if (pub) {
           const c = state.consignments[Number(pub.dataset.idx)]; if (!c) return;
           openAdminEditor(null);
-
-          // 1. ประเภททรัพย์ & หัวข้อ & รายละเอียด
-          $('edType').value = c.type || 'warehouse';
-          $('edTitleTh').value = `${c.typeLabel || 'โกดัง'} ${c.area || ''} ตร.ม. | ${[c.district, c.province].filter(Boolean).join(', ') || c.location}`;
-          $('edDescTh').value = [
-            c.highlight ? `จุดเด่น: ${c.highlight}` : '',
-            c.price ? `ราคาเสนอ: ${c.price}` : '',
-            c.landSize ? `ขนาดที่ดิน: ${c.landSize}` : ''
-          ].filter(Boolean).join('\n');
-
-          // 2. ทำเล (จังหวัด / อำเภอ / ตำบล)
-          if (c.province && LOCATIONS[c.province]) $('edProvince').value = c.province;
-          $('edDistrict').value = c.district || c.location || '';
-          $('edSubdistrict').value = c.subdistrict || '-';
-
-          // 3. สเปกอาคารและผังเมือง
-          const numArea = parseInt(String(c.area || '').replace(/[^0-9]/g, ''), 10);
-          if (numArea) $('edArea').value = numArea;
-          $('edLandSize').value = c.landSize || '';
-          if (c.floorLoad) $('edFloorLoad').value = Number(c.floorLoad) || 0;
-          $('edHeight').value = c.height || '';
-          if (c.zoning && c.zoning !== 'unknown') $('edZoning').value = c.zoning;
-
-          // 4. สิ่งอำนวยความสะดวก (ติ๊กให้อัตโนมัติ)
-          const feats = Array.isArray(c.features) ? c.features : [];
-          $('edThreePhase').checked = feats.includes('ไฟ 3 เฟส');
-          $('edRorNgor4').checked = feats.includes('ขอใบ รง.4 ได้');
-          if (feats.includes('ตู้ 40 ฟุตเข้าได้')) $('edTruck').value = '40ft_inside';
-
-          // 5. ประเภทดีล & ดึงตัวเลขราคาเบื้องต้น
-          $('edIsRent').checked = c.deal === 'rent' || c.deal === 'both';
-          $('edIsSale').checked = c.deal === 'sale' || c.deal === 'both';
-          const numPrice = parseInt(String(c.price || '').replace(/[^0-9]/g, ''), 10);
-          if (numPrice) {
-            if (c.deal === 'sale') $('edSalePrice').value = numPrice;
-            else $('edRentPrice').value = numPrice;
-          }
-
-          // 6. ข้อมูลลับเฉพาะนายหน้า (ซ่อนจากหน้าเว็บลูกค้าอัตโนมัติ)
-          $('edSourceType').value = c.ownerRole === 'Co-Agent' ? 'coagent' : 'direct';
-          $('edPrivOwner').value = c.ownerName || '';
-          $('edPrivPhone').value = c.ownerContact || '';
-          $('edPrivExactMap').value = c.mapUrl || '';
-
-          // 7. รูปภาพทั้งหมด
-          state.editorImages = [...(c.photos || [])];
-          renderEditorPhotoGrid();
-          showToast('ดึงข้อมูลทรัพย์มาลงแบบฟอร์มเรียบร้อยแล้ว');
+          $('edType').value = c.type || 'warehouse'; $('edTitleTh').value = `${c.typeLabel} ${c.area} | ${c.location}`;
+          $('edDescTh').value = `${c.highlight ? c.highlight + ' • ' : ''}ราคา ${c.price}`; $('edDistrict').value = c.location; $('edSubdistrict').value = '-';
+          const numArea = parseInt(String(c.area).replace(/[^0-9]/g, ''), 10); if (numArea) $('edArea').value = numArea;
+          $('edIsRent').checked = c.deal === 'rent' || c.deal === 'both'; $('edIsSale').checked = c.deal === 'sale' || c.deal === 'both';
+          state.editorImages = [...(c.photos || [])]; renderEditorPhotoGrid();
         }
+      });
 
       // Admin Editor Photos & Submit
       $('edPhotoInput').addEventListener('change', async (e) => {
@@ -2167,11 +2078,7 @@
       initSupabase();
       initEvents();
       await cloud.pullAll();
-      applyLanguage('th');const sharedId = new URLSearchParams(location.search).get('property');
-      if (sharedId) {
-        const target = state.listings.find(x => x.id.toLowerCase() === sharedId.toLowerCase());
-        if (target) openDetailModal(target.id);
-      }
+      applyLanguage('th');
     });
   </script>
 </body>
